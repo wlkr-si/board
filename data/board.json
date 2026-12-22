@@ -1,0 +1,472 @@
+{
+  "updated": "2026-12-22",
+  "ideas": [
+    {
+      "id": "cast",
+      "title": "Colour only where light lands",
+      "note": "No surface owns its colour.",
+      "screen": "Keep surfaces white or black. Colour arrives with light that has passed through something, and it fades out the way light does. The one flat colour is the wlkr/ui green, and it means something: live, focused, done."
+    },
+    {
+      "id": "bend",
+      "title": "Clear things that bend what’s behind them",
+      "note": "Glass is seen by what it does to the view.",
+      "screen": "Clear glass has thickness, an edge, a highlight and a shadow with colour in it. Put something behind it worth bending. A blurred translucent panel is a different thing and says nothing here."
+    },
+    {
+      "id": "haze",
+      "title": "Edges that dissolve",
+      "note": "Nothing ends in a hard box.",
+      "screen": "Group with space. Let pictures and light run out to nothing instead of stopping at a frame."
+    },
+    {
+      "id": "line",
+      "title": "One line that keeps going",
+      "note": "A single stroke, followed all the way.",
+      "screen": "Give a page one movement for the eye to follow from start to end. The letters in the name are made this way, each from a few pointed strokes."
+    },
+    {
+      "id": "bare",
+      "title": "Almost nothing, placed exactly",
+      "note": "What the interface already does.",
+      "screen": "Few things, large space, exact alignment. Before adding, try taking something else away."
+    },
+    {
+      "id": "night",
+      "title": "The same world at night",
+      "note": "Dark mode as moonlight.",
+      "screen": "Dark mode keeps the layout, type and objects of light mode. Only the light changes: it glows out of black where by day it tints white."
+    }
+  ],
+  "light": [
+    {
+      "slug": "ribbon",
+      "title": "Ribbon",
+      "why": "Light folding over itself, with colour only at the folds."
+    },
+    {
+      "slug": "river",
+      "title": "River",
+      "why": "One band crossing the page from corner to corner."
+    },
+    {
+      "slug": "veil",
+      "title": "Veil",
+      "why": "Light folded like thin cloth."
+    }
+  ],
+  "glass": [
+    {
+      "slug": "murrine",
+      "title": "Murrine",
+      "is": "a programming language for agents",
+      "object": "a slice of patterned glass cane, which is what the word means",
+      "url": "https://murrine.wlkr.si"
+    },
+    {
+      "slug": "kumo",
+      "title": "Kumo",
+      "is": "measures rooms from a phone scan",
+      "object": "a cloud, which is what the word means",
+      "url": "https://github.com/wlkr-si/kumo"
+    },
+    {
+      "slug": "knell",
+      "title": "Knell",
+      "is": "an auto clicker",
+      "object": "a bell",
+      "url": "https://wlkr.si/knell"
+    },
+    {
+      "slug": "moo",
+      "title": "Moo",
+      "is": "tracks feeds for nursing mothers",
+      "object": "a drop of milk",
+      "url": "https://moo.wlkr.si"
+    },
+    {
+      "slug": "bach-bench",
+      "title": "Bach Bench",
+      "is": "music composed by AI models",
+      "object": "eight bars of sound",
+      "url": "https://bach.wlkr.si"
+    }
+  ],
+  "pictures": [
+    {
+      "slug": "prism",
+      "idea": "cast",
+      "mode": "day",
+      "title": "White light through a prism",
+      "maker": "Aligatorigiganti",
+      "why": "A spectrum lying on a plain wall.",
+      "page": "https://commons.wikimedia.org/wiki/File:Dispersion_of_White_Light_Through_a_Prism.jpg",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "slug": "sunbeams",
+      "idea": "cast",
+      "mode": "day",
+      "title": "Dust Motes Dancing in the Sunbeams",
+      "maker": "Vilhelm Hammershøi",
+      "why": "An empty room, and the light is the only thing in it.",
+      "page": "https://commons.wikimedia.org/wiki/File:Hammersh%C3%B8i_Dust_motes_dancing.jpg",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "jellyfish-model",
+      "idea": "bend",
+      "mode": "day",
+      "title": "Jellyfish model",
+      "maker": "Leopold and Rudolf Blaschka",
+      "why": "An animal made of glass because nothing else was clear enough.",
+      "page": "https://commons.wikimedia.org/wiki/File:Wien_NMH_Blaschka_glass_models_07.jpg",
+      "licence": "CC BY-SA 4.0",
+      "photo": "Gunther Tschuch",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "slug": "glasswing",
+      "idea": "bend",
+      "mode": "day",
+      "title": "Glasswing butterfly",
+      "maker": "S. Rae",
+      "why": "Wings that are mostly a view of the leaf behind.",
+      "page": "https://commons.wikimedia.org/wiki/File:Greta_oto_(Glasswing_sp.)_captive_-_Flickr_-_S._Rae_(1).jpg",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "slug": "dew-web",
+      "idea": "bend",
+      "mode": "day",
+      "title": "Dew on a spider web",
+      "maker": "Sharon Mollerus",
+      "why": "Each drop is a lens with the whole view inside it.",
+      "page": "https://commons.wikimedia.org/wiki/File:Spider_Web,_Lakewalk,_Duluth_5_27_18_-dewdrops_-foggymorning_(42387444561).jpg",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "slug": "rock-crystal-lily",
+      "idea": "bend",
+      "mode": "day",
+      "title": "Lily of the valley",
+      "maker": "House of Fabergé",
+      "why": "Rock crystal cut to look like a glass of water, stems bent inside it.",
+      "page": "https://clevelandart.org/art/1966.443",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "slug": "fogbow",
+      "idea": "haze",
+      "mode": "day",
+      "title": "Fogbow, Beinn na Cille",
+      "maker": "Jim Barton",
+      "why": "A rainbow with almost all of the colour taken out.",
+      "page": "https://commons.wikimedia.org/wiki/File:Fogbow_and_Brocken_spectre,_Beinn_na_Cille_-_geograph.org.uk_-_1779503.jpg",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    {
+      "slug": "fog-bridge",
+      "idea": "haze",
+      "mode": "day",
+      "title": "Fog Bridge",
+      "maker": "Fujiko Nakaya",
+      "why": "The edge of the bridge is weather.",
+      "page": "https://commons.wikimedia.org/wiki/File:Fog_Bridge_at_the_Exploratorium.jpeg",
+      "licence": "CC BY-SA 3.0",
+      "photo": "The Exploratorium",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "slug": "norham-sunrise",
+      "idea": "haze",
+      "mode": "day",
+      "title": "Norham Castle, Sunrise",
+      "maker": "J. M. W. Turner",
+      "why": "A castle made only of a slightly bluer patch of morning.",
+      "page": "https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_Norham_Castle,_Sunrise_-_WGA23182.jpg",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "pine-trees",
+      "idea": "haze",
+      "mode": "day",
+      "title": "Pine Trees",
+      "maker": "Hasegawa Tōhaku",
+      "why": "The mist is unpainted paper, and it is most of the picture.",
+      "page": "https://commons.wikimedia.org/wiki/File:Hasegawa_Tohaku,_Pine_Trees_-_low_resolution.jpg",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "landscape",
+      "idea": "haze",
+      "mode": "day",
+      "title": "Landscape",
+      "maker": "Kano Motonobu",
+      "why": "Most of the mountain is bare paper.",
+      "page": "https://www.metmuseum.org/art/collection/search/45070",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "kings-college-vault",
+      "idea": "line",
+      "mode": "day",
+      "title": "King’s College Chapel vault",
+      "maker": "Cc364",
+      "why": "A stone ceiling drawn as lines that open like hands.",
+      "page": "https://commons.wikimedia.org/wiki/File:King%27s_College_Chapel_Vault.jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "slug": "scissor-arch",
+      "idea": "line",
+      "mode": "day",
+      "title": "Scissor arch, Wells Cathedral",
+      "maker": "Poliphilo",
+      "why": "Two arches crossing to make one long S.",
+      "page": "https://commons.wikimedia.org/wiki/File:Scissor_arch,_Wells_Cathedral_02.jpg",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "slug": "tassel-stair",
+      "idea": "line",
+      "mode": "day",
+      "title": "Tassel House staircase",
+      "maker": "Victor Horta",
+      "why": "Rail, wall and floor share one stroke that never stops.",
+      "page": "https://commons.wikimedia.org/wiki/File:Tassel_House_stairway-00.JPG",
+      "licence": "Public domain",
+      "photo": "Henry Townsend",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "lily-comb",
+      "idea": "line",
+      "mode": "day",
+      "title": "Lily of the valley comb",
+      "maker": "René Lalique",
+      "why": "The stem leaves the comb and keeps growing.",
+      "page": "https://clevelandart.org/art/1981.49",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "slug": "haiku",
+      "idea": "line",
+      "mode": "day",
+      "title": "Haiku exchange",
+      "maker": "Matsuo Bashō",
+      "why": "Ink that thins to nothing and is still the same stroke.",
+      "page": "https://www.metmuseum.org/art/collection/search/816208",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "porcelain-jar",
+      "idea": "bare",
+      "mode": "day",
+      "title": "Porcelain jar",
+      "maker": "Korea, 1700s",
+      "why": "Nearly round, nearly white, nothing drawn on it.",
+      "page": "https://clevelandart.org/art/1983.28",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "slug": "nocturne",
+      "idea": "bare",
+      "mode": "day",
+      "title": "Nocturne in Blue and Silver",
+      "maker": "James McNeill Whistler",
+      "why": "A whole city given one thin line.",
+      "page": "https://commons.wikimedia.org/wiki/File:James_Abbott_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_1943.176_-_Fogg_Museum.jpg",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "noctilucent-clouds",
+      "idea": "night",
+      "mode": "night",
+      "title": "Noctilucent clouds",
+      "maker": "Matthias Süßen",
+      "why": "Clouds lit after everything else has gone dark.",
+      "page": "https://commons.wikimedia.org/wiki/File:Noctilucent-clouds-msu-6817.jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "slug": "moon-jellyfish",
+      "idea": "night",
+      "mode": "night",
+      "title": "Moon jellyfish",
+      "maker": "Luc Viatour",
+      "why": "Clear by day, a lamp in the dark.",
+      "page": "https://commons.wikimedia.org/wiki/File:Aurelia_aurita_(Cnidaria)_Luc_Viatour.jpg",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "slug": "ferns",
+      "idea": "night",
+      "mode": "night",
+      "title": "Ferns",
+      "maker": "Anna Atkins",
+      "why": "The sun draws the plant by missing it.",
+      "page": "https://commons.wikimedia.org/wiki/File:Anna_Atkins,_Ferns._Specimen_of_Cyanotype,_1840s,_NGA_136477.jpg",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "slug": "himanthalia",
+      "idea": "night",
+      "mode": "night",
+      "title": "Himanthalia lorea",
+      "maker": "Anna Atkins",
+      "why": "One long loose line, white on blue.",
+      "page": "https://commons.wikimedia.org/wiki/File:Anna_Atkins_Himanthalia_lorea.jpg",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "kagoshima",
+      "idea": "night",
+      "mode": "night",
+      "title": "Kagoshima, Kōtsuki River",
+      "maker": "Hasui Kawase",
+      "why": "Night with every edge still readable.",
+      "page": "https://commons.wikimedia.org/wiki/File:Nihon_f%C5%ABkei_sensh%C5%AB,_Kagoshima_K%C5%8Dtsuki-gawa_by_Kawase_Hasui.jpg",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "ice-and-atmosphere",
+      "idea": "night",
+      "mode": "night",
+      "title": "Ice and atmosphere",
+      "maker": "NASA",
+      "why": "A curve you know only by its lit edge.",
+      "page": "https://images.nasa.gov/details/PIA17210",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "spumellaria",
+      "idea": "night",
+      "mode": "night",
+      "title": "Spumellaria",
+      "maker": "Ernst Haeckel",
+      "why": "Glass skeletons, drawn as white line on black.",
+      "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Spumellaria.jpg",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "slug": "snowflake",
+      "idea": "night",
+      "mode": "night",
+      "title": "Snowflake",
+      "maker": "Wilson Bentley",
+      "why": "Clear ice, drawn by a dark ground.",
+      "page": "https://commons.wikimedia.org/wiki/File:Wilson_A._Bentley,_Snowflake,_c._1905,_Gelatin_silver_printing-out-paper_print,_10.1_x_7.6_cm,_MoMA,_393.2006.png",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  ],
+  "also": [
+    {
+      "title": "To Breathe",
+      "maker": "Kimsooja",
+      "idea": "cast",
+      "why": "White walls hold no colour until film on the skylight splits the daylight.",
+      "url": "https://kimsooja.com/home/works/to-breathe-leeum-museum-of-art-2021"
+    },
+    {
+      "title": "To Breathe, floor",
+      "maker": "Kimsooja",
+      "idea": "night",
+      "why": "In the dark the same split light becomes the whole picture.",
+      "url": "https://kimsooja.com/home/works/to-breathe-leeum-museum-of-art-2021"
+    },
+    {
+      "title": "Opticks",
+      "maker": "Hiroshi Sugimoto",
+      "idea": "night",
+      "why": "Prism light photographed as a field with no object in it.",
+      "url": "https://fraenkelgallery.com/portfolios/hirsohi-sugimoto-opticks#hirsohi-sugimoto-opticks_s-1"
+    },
+    {
+      "title": "Kastehelmi plate",
+      "maker": "Oiva Toikka for Iittala",
+      "idea": "bend",
+      "why": "Rings of glass dewdrops, pressed so each one is a lens.",
+      "url": "https://iittala.com/products/kastehelmi-plate-170mm-clear"
+    },
+    {
+      "title": "KOU-AN glass tea house",
+      "maker": "Tokujin Yoshioka",
+      "idea": "bend",
+      "why": "A room you can only see by how it bends the garden.",
+      "url": "https://www.archdaily.com/624930/kou-an-glass-tea-house-tokujin-yoshioka/5540357de58ece502900018d-kou-an-glass-tea-house-tokujin-yoshioka-image"
+    },
+    {
+      "title": "Glass sculpture",
+      "maker": "Ritsue Mishima",
+      "idea": "night",
+      "why": "Colourless glass drawn entirely by its highlights.",
+      "url": "https://shugoarts.com/en/exhibitions/e00451/"
+    },
+    {
+      "title": "Nimbus",
+      "maker": "Berndnaut Smilde",
+      "idea": "haze",
+      "why": "A cloud with a room around it.",
+      "url": "https://www.thisiscolossal.com/2023/11/berndnaut-smilde-nimbus-clouds/"
+    },
+    {
+      "title": "Glass Pavilion, Toledo",
+      "maker": "SANAA",
+      "idea": "haze",
+      "why": "Walls you notice only where they curve.",
+      "url": "https://www.thisispaper.com/mag/toledo-glass-pavilion-sanaa#"
+    },
+    {
+      "title": "Vase",
+      "maker": "A. Stanier",
+      "idea": "line",
+      "why": "A single thread of green running the height of the glass.",
+      "url": "https://collections.vam.ac.uk/item/O6196/"
+    },
+    {
+      "title": "Seascape",
+      "maker": "Hiroshi Sugimoto",
+      "idea": "bare",
+      "why": "Two tones and one edge.",
+      "url": "https://fraenkelgallery.com/portfolios/hiroshi-sugimoto-seascapes#hiroshi-sugimoto-seascapes_s-1"
+    },
+    {
+      "title": "Neon installation",
+      "maker": "Cerith Wyn Evans",
+      "idea": "night",
+      "why": "A gesture held in the air as light.",
+      "url": "https://www.whitecube.com/gallery-exhibitions/cerith-wyn-evans-2015"
+    },
+    {
+      "title": "Horizon poster for Muji",
+      "maker": "Kenya Hara, art direction",
+      "idea": "bare",
+      "why": "One person, one line, one word.",
+      "url": "https://www.muji.com/my/flagship/huaihai755/archive/hara.html"
+    }
+  ]
+}

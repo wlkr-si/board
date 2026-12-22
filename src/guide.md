@@ -1,0 +1,119 @@
+# The WLKR.SI look
+
+For any agent designing, building, writing or drawing something from WLKR.SI: an app, a site, a component, a picture, a post. Shane Walker approved this look on 22 December 2026.
+
+It is inspiration, not a rule book. The pictures carry more than the words, so look first. Follow the feeling and solve the problem your own way. Where a project has its own guide, or Shane says otherwise, that comes first.
+
+## Start
+
+1. **Look at three pictures.** [Our own work]({{site}}/sheets/ours.jpg), [references by day]({{site}}/sheets/day.jpg) and [references by night]({{site}}/sheets/night.jpg). You are ready when you can say in one sentence what they share.
+2. **Read** The idea and Interface below, then the sections your job touches.
+3. **Build the interface from wlkr/ui**, as it is.
+4. **Choose one place where the light gets in.** One per page or picture. Everything around it stays bare.
+5. **Check it** against the questions at the end, using real screenshots in light, dark and phone.
+
+If you cannot open images, [board.json]({{site}}/board.json) describes every picture in words.
+
+## The idea
+
+**Take away until the light gets in.**
+
+The interface is bare, white and quiet. The wonder comes from light doing something real around it: passing through, bending, landing. Shane's own words for it are light, airy, cloudy, refraction, prism, glass, liquid, elvish, Rivendell, artisan and refined. It should feel made by one person with care.
+
+{{ideas}}
+
+## Interface
+
+Everything a person reads, presses or types into comes from [wlkr/ui](https://ui.wlkr.si). Agents should read [its guide](https://ui.wlkr.si/llms.txt) for setup and components.
+
+- Use its components, type, corners and spacing unchanged. The look lives around the interface, in glass, light and composition.
+- The page is `#ffffff` with `#010101` text by day, and `#010101` with `#f7f7f7` text by night. Type is Geist. The one accent is `#33f282`.
+- Space does the grouping. wlkr/ui draws no outlines and no shadows, so a layout that needs a box usually needs more room.
+- If a part is missing, make it plain, in the same tokens, and tell Shane so it can join wlkr/ui.
+
+See it on real pages: [wlkr/ui by day]({{site}}/screens/wlkr-ui-light.jpg) and [by night]({{site}}/screens/wlkr-ui-dark.jpg), [wlkr.si by day]({{site}}/screens/wlkr-si-light.jpg) and [by night]({{site}}/screens/wlkr-si-dark.jpg).
+
+## Day and night
+
+Light mode is the core. Design it first, then turn the lights off: same layout, same objects, same words. By day, light tints white and glass has a soft shadow. By night, the shadow goes and the light glows. Both have to be finished before the work is.
+
+## Light and glass
+
+There are two materials. Use one at a time.
+
+**Glass** is for a thing: a name, a symbol, a product's object. It is clear, cut with a bevel, lit from the upper left, and throws a small rainbow to the lower right.
+
+**Light** is for atmosphere: a banner, a cover, a background with nothing on top. It has no object in it and no text over it. Ribbon, River and Veil are ready to use, in light and dark, at 3000 × 1000.
+
+Make them with the kit, so they match:
+
+- [kit/example.html]({{site}}/kit/example.html) cuts any SVG path into glass, by day and night. Copy it and change the path. It needs WebGL 2, so keep a still image underneath.
+- [kit/refraction.mjs]({{site}}/kit/refraction.mjs) draws light pieces with Node and `sharp`. [Its settings]({{site}}/kit/refraction-pieces.json) for the six pieces are the place to start; change `seed` for a new one.
+
+Motion follows the light. It answers the pointer or the scroll, then rests and stops drawing. With reduced motion, show the finished still.
+
+## A new product
+
+Two products from here should look related and never look the same. What they share is the bare interface, the light, and the care. What is theirs is one object and a voice.
+
+1. **Name it** with one short, happy word that is easy to say.
+2. **Find its object.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw.
+3. **Cut it in glass** with the kit, by day and night. Check it still reads at 32 pixels.
+4. **Build the product in wlkr/ui** and let the object appear once, large.
+5. **Add the badge**: "Part of WLKR.SI", linked to https://wlkr.si.
+
+| Product | What it does | Its object |
+| --- | --- | --- |
+{{products}}
+
+A product can have a stronger character of its own when it suits the people using it. Moo has a cow and warm paper. Farm Skills is pixel art. They still keep the space, the plain words and the badge.
+
+## Name and symbol
+
+The name is WLKR.SI, in capitals with the full stop. In text, type it. As a logo, use these files; the letters are drawn, so no font matches them.
+
+- Symbol, a W of four slivers: [light]({{site}}/brand/wlkr-si-symbol-light.svg), [dark]({{site}}/brand/wlkr-si-symbol-dark.svg), [takes the text colour]({{site}}/brand/wlkr-si-symbol.svg)
+- Name: [light]({{site}}/brand/wlkr-si-name-light.svg), [dark]({{site}}/brand/wlkr-si-name-dark.svg), [takes the text colour]({{site}}/brand/wlkr-si-name.svg)
+- Badge: [light]({{site}}/brand/part-of-wlkr-si-light.svg), [dark]({{site}}/brand/part-of-wlkr-si-dark.svg), [for a README]({{site}}/brand/badge.svg)
+- Profile picture: [light]({{site}}/brand/avatar-light.png), [dark]({{site}}/brand/avatar-dark.png)
+
+"Light" means for light backgrounds. Keep both at least 20 pixels tall with clear space of a quarter of the height. Small sizes are flat; glass starts at about 200 pixels wide.
+
+## Words
+
+Short, plain and true. Write the way you would tell a friend. Say what the thing does in one line, write "and" in full, and cut any sentence that repeats what the layout already shows.
+
+## What we learned on the way
+
+Shane has seen these and turned them down. The reasons travel further than the examples.
+
+| Tried | What was wrong |
+| --- | --- |
+| New button shapes, corners and curves for the brand | The interface already works. The look belongs around it. |
+| Several colours and a lot of interface on one board | Too much going on. Light needs quiet to be seen. |
+| Fantasy lettering with a long tail | A costume. Aim for the calm of Rivendell, not its signage. |
+| Plain Geist as the logo, with one glass dot | Basic. The name has to look made by hand. |
+| Looping script | Reads as perfume or jewellery. |
+| A homepage listing every project | Showing off. One line, one glass name, a footer. |
+
+## Before you show it
+
+- Cover the light. Is what remains clear and good on its own?
+- Where does the light get in, and is there exactly one such place?
+- Does every bit of colour come from light, or mean something?
+- What could you still take away?
+- Light, dark, phone, keyboard and reduced motion: is each one finished?
+- Is the text readable, at 4.5 to 1 or better, with nothing moving or shining behind it?
+- Put it beside [our own work]({{site}}/sheets/ours.jpg). Does it belong, without copying?
+
+## Using the pictures
+
+What WLKR.SI made is free to use in WLKR.SI work: everything under `glass`, `light`, `brand`, `screens` and `kit`. The references belong to other people. Learn from them and make something new; do not put them in a product. [Credits and licences]({{site}}/credits).
+
+These are the references, grouped by idea.
+
+{{references}}
+
+These could not be shown here because their owners keep the rights. Open the links to see them.
+
+{{also}}

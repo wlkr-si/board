@@ -1,0 +1,11 @@
+.wrangler/
+node_modules/
+.DS_Store
+public/index.html
+public/credits.html
+public/guide.md
+public/llms.txt
+public/robots.txt
+public/board.json
+public/build-info.json
+public/hero.js
