@@ -30,6 +30,7 @@ Everything a person reads, presses or types into comes from [wlkr/ui](https://ui
 - The page is `#ffffff` with `#010101` text by day, and `#010101` with `#f7f7f7` text by night. Type is Geist. The one accent is `#33f282`.
 - Space does the grouping. wlkr/ui draws no outlines and no shadows, so a layout that needs a box usually needs more room.
 - If a part is missing, make it plain, in the same tokens, and tell Shane so it can join wlkr/ui.
+- Without React, take the colours, type, spacing and corners from [the theme](https://ui.wlkr.si/r/theme.json) and match the components by eye.
 
 See it on real pages: [wlkr/ui by day]({{site}}/screens/wlkr-ui-light.jpg) and [by night]({{site}}/screens/wlkr-ui-dark.jpg), [wlkr.si by day]({{site}}/screens/wlkr-si-light.jpg) and [by night]({{site}}/screens/wlkr-si-dark.jpg).
 
@@ -47,7 +48,7 @@ There are two materials. Use one at a time.
 
 Make them with the kit, so they match:
 
-- [kit/example.html]({{site}}/kit/example.html) cuts any SVG path into glass, by day and night. Copy it and change the path. It needs WebGL 2, so keep a still image underneath.
+- [kit/example.html]({{site}}/kit/example.html) cuts any SVG path into glass, by day and night. Save it with [kit/light.js]({{site}}/kit/light.js) in the same folder, then change `path`, and `box` to fit around it with room for the rainbow. Draw overlapping parts in the same direction, or they cut holes in each other. It needs WebGL 2, so save each finished canvas with `toBlob` and show that still underneath, or in place of it.
 - [kit/refraction.mjs]({{site}}/kit/refraction.mjs) draws light pieces with Node and `sharp`. [Its settings]({{site}}/kit/refraction-pieces.json) for the six pieces are the place to start; change `seed` for a new one.
 
 Motion follows the light. It answers the pointer or the scroll, then rests and stops drawing. With reduced motion, show the finished still.
@@ -59,8 +60,8 @@ Two products from here should look related and never look the same. What they sh
 1. **Name it** with one short, happy word that is easy to say.
 2. **Find its object.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw.
 3. **Cut it in glass** with the kit, by day and night. Check it still reads at 32 pixels.
-4. **Build the product in wlkr/ui** and let the object appear once, large.
-5. **Add the badge**: "Part of WLKR.SI", linked to https://wlkr.si.
+4. **Build the product in wlkr/ui** and let the object appear once, large. A landing page needs the name, one line, one thing to press and the object. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
+5. **Add the badge**: "Part of WLKR.SI", linked to https://wlkr.si. The file has 11 pixels of clear space on each side, so pull it left by that much to line it up with text.
 
 | Product | What it does | Its object |
 | --- | --- | --- |

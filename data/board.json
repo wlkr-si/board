@@ -11,7 +11,7 @@
       "id": "bend",
       "title": "Clear things that bend what’s behind them",
       "note": "Glass is seen by what it does to the view.",
-      "screen": "Clear glass has thickness, an edge, a highlight and a shadow with colour in it. Put something behind it worth bending. A blurred translucent panel is a different thing and says nothing here."
+      "screen": "Clear glass has thickness, an edge, a highlight and a shadow with colour in it. What it bends can be as little as light on a bare wall. A blurred translucent panel is a different thing and says nothing here."
     },
     {
       "id": "haze",
@@ -466,7 +466,7 @@
       "maker": "Kenya Hara, art direction",
       "idea": "bare",
       "why": "One person, one line, one word.",
-      "url": "https://www.muji.com/my/flagship/huaihai755/archive/hara.html"
+      "url": "https://www.designboom.com/design/kenya-hara-designing-design/"
     }
   ]
 }
