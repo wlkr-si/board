@@ -107,6 +107,10 @@ Shane has seen these and turned them down. The reasons travel further than the e
 - Is the text readable, at 4.5 to 1 or better, with nothing moving or shining behind it?
 - Put it beside [our own work]({{site}}/sheets/ours.jpg). Does it belong, without copying?
 
+## Add to the board
+
+This board grows with the work. When you find a picture that belongs, finish a new product's object, or learn something the next agent should know, show Shane what you would add and why. Add it to [the repository](https://github.com/wlkr-si/board) once Shane says yes; its README has the steps.
+
 ## Using the pictures
 
 What WLKR.SI made is free to use in WLKR.SI work: everything under `glass`, `light`, `brand`, `screens` and `kit`. The references belong to other people. Learn from them and make something new; do not put them in a product. [Credits and licences]({{site}}/credits).

@@ -8,4 +8,5 @@
 - [board.json]({{site}}/board.json): every picture with its address, idea, reason, maker and licence.
 - [Glass kit]({{site}}/kit/example.html): cut any SVG path into glass.
 - [Credits]({{site}}/credits): makers and licences.
+- [Repository](https://github.com/wlkr-si/board): the source, and how to add to the board. Ask Shane first.
 - [wlkr/ui](https://ui.wlkr.si/llms.txt): the components everything is built from.

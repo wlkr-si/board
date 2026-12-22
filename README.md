@@ -14,7 +14,11 @@ Point an agent at it with: `Read https://board.wlkr.si/guide.md before you desig
 - `src/index.mjs`: the Worker. It sends the guide instead of the page when a visitor asks for Markdown.
 - `public/kit/`: the glass and light tools.
 
-## Add a picture
+## Add to it
+
+The board is meant to grow: a picture that belongs, a new product's object, something a project taught us. Shane decides what joins. Working with Shane, show them the addition and say why it belongs, then make it once they say yes. Anyone else can [open an issue](https://github.com/wlkr-si/board/issues).
+
+To add an approved picture:
 
 1. Check its licence. Only public domain, CC0, CC BY and CC BY-SA pictures are stored here. Anything else goes in `also` as a link.
 2. Save it in `public/pictures/` as a JPEG, 1280 pixels wide, and add its entry to `data/board.json`.
@@ -30,4 +34,8 @@ node /absolute/path/to/board/build.mjs
 npx --no-install wrangler deploy --config /absolute/path/to/board/wrangler.jsonc
 ```
 
-Commit first, so `/build-info.json` names the commit. Save the previous version ID and use Wrangler's `rollback` if the live check fails. The page is marked `noindex`: it is open to anyone with the link and kept out of search.
+Commit first, so `/build-info.json` names the commit. Save the previous version ID and use Wrangler's `rollback` if the live check fails. The site is open to everyone and marked `noindex`, which asks search engines to leave it out.
+
+## Rights
+
+The reference pictures belong to their makers and keep [their own licences](https://board.wlkr.si/credits). Geist is under the [SIL Open Font License](public/fonts/LICENSE.txt). The name, symbol, artwork and code belong to WLKR.SI and have no open licence yet.
