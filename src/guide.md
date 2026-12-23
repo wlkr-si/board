@@ -53,7 +53,7 @@ There are two materials. Use one at a time.
 
 **Glass** is for a thing: a name, a symbol, a product's object. It is clear, cut with a bevel, lit from the upper left, and throws a small rainbow to the lower right. Rainbows come from flat facets, so cut shapes the way the letters in the name are cut: pointed ends and two sides meeting in a ridge. Round rods only turn grey. In the kit, a `bevel` wider than half the shape gives the ridge.
 
-An object can do what its product does. The Bach Bench bars rise and fall with the notes that are playing.
+An object can do what its product does. On the Bach Bench home page, [glass bars]({{site}}/glass/bach-bench-day.jpg) rise and fall with the notes that are playing.
 
 **Light** is for atmosphere: a banner, a cover, a background with nothing on top. It has no object in it and no text over it. Ribbon, River and Veil are ready to use, in light and dark, at 3000 × 1000.
 
@@ -74,10 +74,10 @@ Two products from here should look related and never look the same. What they sh
 4. **Build the product in wlkr/ui.** A landing page needs the name, one line and one thing to press. If there is a glass object, show it there once, large. Inside an app, give the space to the content and leave the icon out. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
 5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product and always below the fold: the page fills the first screen and people scroll to reach the footer. Never write "Part of WLKR.SI".
 
-The marks so far. Most are glass because they came before the rule above, so take the simple silhouettes from them and not the material.
+These are the icons our products ship with. Each has its own colours and its own idea, and none of these six is glass.
 
-| Product | What it does | Its mark | Material |
-| --- | --- | --- | --- |
+| Product | What it does | Its icon |
+| --- | --- | --- |
 {{products}}
 
 A product can have a stronger character of its own when it suits the people using it. Moo has a cow and warm paper. Farm Skills is pixel art. They still keep the space, the plain words and the footer.

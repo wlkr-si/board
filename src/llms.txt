@@ -3,7 +3,7 @@
 > The WLKR.SI design system: how things from the studio look and feel. Read this before designing or building anything for WLKR.SI.
 
 - [Guide]({{site}}/guide.md): start here. The idea, how to use it, how to give a new product its own identity, and what was already tried.
-- [Our own work]({{site}}/sheets/ours.jpg): one picture of the name, product marks, light and real pages.
+- [Our own work]({{site}}/sheets/ours.jpg): one picture of the name, the product icons, light and real pages.
 - [References by day]({{site}}/sheets/day.jpg) and [by night]({{site}}/sheets/night.jpg): one picture each.
 - [board.json]({{site}}/board.json): every picture with its address, idea, reason, maker and licence.
 - [Glass kit]({{site}}/kit/example.html): cut any SVG path into glass.

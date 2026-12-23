@@ -23,7 +23,7 @@ To add an approved picture:
 3. Place it on the wall in `build.mjs` and run `node build.mjs`.
 4. Redraw the sheets: `node scripts/sheets.mjs <path to playwright-core> <path to Chromium>`.
 
-To add an approved product mark, give it an entry under `products` in `data/board.json` with `material` set to `glass` or `plain`. Glass pictures come from the kit and go in `public/glass/`. For a plain Mac icon, `scripts/icon <path to Name.icon> <slug>` draws both pictures into `public/icons/`; it needs Xcode and ImageMagick. Then build and redraw the sheets as above.
+To add an approved product, give it an entry under `products` in `data/board.json` and draw its icon with `scripts/icon <slug> <day art> [night art]`. Always start from the icon file the product ships, never a new drawing of it. The art can be an Icon Composer `.icon`, an SVG or a PNG. The script needs Xcode and ImageMagick and writes both pictures into `public/icons/`. Then build and redraw the sheets as above. When a product changes its icon, run it again. Knell draws its icon in code, so build its iconset, use `icon_512x512@2x.png` and pass a size of 738 to allow for its margin.
 
 ## Publish
 
