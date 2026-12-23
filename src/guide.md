@@ -1,8 +1,17 @@
-# The WLKR.SI look
+# Prism
 
-For any agent designing, building, writing or drawing something from WLKR.SI: an app, a site, a component, a picture, a post. Shane Walker approved this look on 22 December 2026.
+Prism is the WLKR.SI design system: the taste and the feeling that everything from the studio shares. WLKR Prism is its full name. This guide is for any agent designing, building, writing or drawing something from WLKR.SI: an app, a site, a component, a picture, a post. Shane Walker approved the look on 22 December 2026 and named it the day after.
 
-It is inspiration, not a rule book. The pictures carry more than the words, so look first. Follow the feeling and solve the problem your own way. Where a project has its own guide, or Shane says otherwise, that comes first.
+It is a feeling, not a rule book. The pictures carry more than the words, so look first. Follow the feeling and solve the problem your own way. Where a project has its own guide, or Shane says otherwise, that comes first.
+
+| Name | What it is |
+| --- | --- |
+| [WLKR.SI](https://wlkr.si) | The studio |
+| Prism | The design system: taste and feeling, shown on this board |
+| [wlkr/ui](https://ui.wlkr.si) | The framework: the components, type, colours and spacing that Prism is built with |
+| [Studio standards](https://github.com/wlkr-si/.github/blob/main/docs/STANDARDS.md) | How the studio works, which includes making Prism better with every project |
+
+**The name does not mean glass.** A prism is a plain, clear thing that something lovely comes out of, and that is the feeling to aim for. Most work in Prism has no glass, no rainbow and no triangle in it.
 
 ## Start
 
@@ -61,7 +70,7 @@ Two products from here should look related and never look the same. What they sh
 
 1. **Name it** with one short, happy word that is easy to say.
 2. **Give it its own mark.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw. Check it still reads at 32 pixels.
-3. **Choose glass only when it suits the product.** It is part of the feel, never a requirement, and it gets repetitive on everything. [Dapple](https://dapple.wlkr.si) has a glass icon because it is about light in glass. [Body](https://github.com/wlkr-si/body) has a plain one, and it is just as much ours. If you choose glass, cut it with the kit, by day and night.
+3. **Make a nice icon in whatever material suits the product.** Start without glass. Every icon was coming out as glass, and Shane stopped it. [Body](https://github.com/wlkr-si/body) has a normal Mac icon, a head over three bars, and it is just as much Prism. [Dapple](https://dapple.wlkr.si) has a glass one because it is about light in glass. If the product gives you that kind of reason, cut the glass with the kit, by day and night.
 4. **Build the product in wlkr/ui.** A landing page needs the name, one line and one thing to press. If there is a glass object, show it there once, large. Inside an app, give the space to the content and leave the icon out. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
 5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product and always below the fold: the page fills the first screen and people scroll to reach the footer. Never write "Part of WLKR.SI".
 
@@ -104,6 +113,7 @@ Shane has seen these and turned them down. The reasons travel further than the e
 ## Before you show it
 
 - Cover the light. Is what remains clear and good on its own?
+- If there is glass, did the product ask for it, or did the name Prism?
 - Where does the light get in, and is there exactly one such place?
 - Does every bit of colour come from light, or mean something?
 - What could you still take away?
@@ -111,9 +121,9 @@ Shane has seen these and turned them down. The reasons travel further than the e
 - Is the text readable, at 4.5 to 1 or better, with nothing moving or shining behind it?
 - Put it beside [our own work]({{site}}/sheets/ours.jpg). Does it belong, without copying?
 
-## Add to the board
+## Make Prism better
 
-This board grows with the work. When you find a picture that belongs, finish a new product's mark, or learn something the next agent should know, show Shane what you would add and why. Add it to [the repository](https://github.com/wlkr-si/board) once Shane says yes; its README has the steps.
+Prism grows with the work, and every project is a chance to improve it. When you find a picture that belongs, finish a new product's mark, or learn something the next agent should know, show Shane what you would add and why. Add it to [the repository](https://github.com/wlkr-si/board) once Shane says yes; its README has the steps.
 
 ## Using the pictures
 
