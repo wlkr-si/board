@@ -28,17 +28,18 @@ const ideas = (ids, dark) => ids.map((id) => {
   return `<h2>${title}</h2>${line(items.slice(0, half), rest)}${items.length > half ? line(items.slice(half)) : ''}`
 }).join('')
 const pair = (path, label, ratio) => cell(path, label, ratio)
+const mark = ({ slug, title, material }, theme) => pair(`${material === 'glass' ? 'glass' : 'icons'}/${slug}-${theme}.jpg`, title + (theme === 'night' ? ', by night' : material === 'glass' ? '' : ', no glass'), 1)
 const sheets = {
-  ours: page(false, 'WLKR.SI, our own work', [
+  ours: page(false, 'Prism, our own work', [
     row(pair('glass/name-day.jpg', 'The name, by day', 2.214), pair('glass/name-night.jpg', 'The name, by night', 2.214)),
-    row(...board.glass.map((item) => pair(`glass/${item.slug}-day.jpg`, item.title, 1)), pair('glass/symbol-day.jpg', 'The symbol', 1)),
-    row(...board.glass.map((item) => pair(`glass/${item.slug}-night.jpg`, item.title + ', by night', 1)), pair('glass/symbol-night.jpg', 'The symbol, by night', 1)),
+    row(...board.products.map((item) => mark(item, 'day')), pair('glass/symbol-day.jpg', 'The symbol', 1)),
+    row(...board.products.map((item) => mark(item, 'night')), pair('glass/symbol-night.jpg', 'The symbol, by night', 1)),
     row(...board.light.map((item) => pair(`light/${item.slug}-light.webp`, item.title + ', light only, no glass', 3))),
     row(...board.light.map((item) => pair(`light/${item.slug}-dark.webp`, item.title + ', by night', 3))),
     row(pair('screens/wlkr-ui-light.jpg', 'wlkr/ui, the interface', 1.6), pair('screens/wlkr-ui-dark.jpg', 'wlkr/ui, by night', 1.6), pair('screens/wlkr-si-light.jpg', 'wlkr.si, the home page', 1.6), pair('screens/wlkr-si-dark.jpg', 'wlkr.si, by night', 1.6)),
   ].join('')),
-  day: page(false, 'WLKR.SI, references by day', ideas(['cast', 'bend', 'haze', 'line', 'bare'], false)),
-  night: page(true, 'WLKR.SI, references by night', ideas(['night'], true)),
+  day: page(false, 'Prism, references by day', ideas(['cast', 'bend', 'haze', 'line', 'bare'], false)),
+  night: page(true, 'Prism, references by night', ideas(['night'], true)),
 }
 if (!seen('prism')) throw new Error('The board data has changed shape')
 const browser = await chromium.launch({ executablePath: browserPath, headless: true, args: ['--allow-file-access-from-files'] })

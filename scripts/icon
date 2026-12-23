@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+[ $# -eq 2 ] || { echo "Usage: scripts/icon <path to Name.icon> <product slug>" >&2; exit 64; }
+source=$1
+slug=$2
+cd "$(dirname "$0")/.."
+tool="$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+mkdir -p public/icons
+draw() {
+  "$tool" "$source" --export-image --output-file "$work/$1.png" --platform macOS --rendition "$2" --width 1024 --height 1024 --scale 1 >/dev/null
+  sips --matchTo "/System/Library/ColorSync/Profiles/sRGB Profile.icc" "$work/$1.png" >/dev/null
+  magick "$work/$1.png" -resize 600x600 "$work/$1.png"
+}
+draw day Default
+draw night Dark
+magick -size 1080x1080 xc:'#ffffff' \
+  \( "$work/day.png" -background '#010101' -shadow 20x26+0+0 \) -gravity center -geometry +0+22 -composite \
+  "$work/day.png" -gravity center -geometry +0+0 -composite -strip -quality 90 "public/icons/$slug-day.jpg"
+magick -size 1080x1080 xc:'#010101' \
+  "$work/night.png" -gravity center -composite -strip -quality 90 "public/icons/$slug-night.jpg"

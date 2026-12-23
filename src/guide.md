@@ -70,14 +70,14 @@ Two products from here should look related and never look the same. What they sh
 
 1. **Name it** with one short, happy word that is easy to say.
 2. **Give it its own mark.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw. Check it still reads at 32 pixels.
-3. **Make a nice icon in whatever material suits the product.** Start without glass. Every icon was coming out as glass, and Shane stopped it. [Body](https://github.com/wlkr-si/body) has a normal Mac icon, a head over three bars, and it is just as much Prism. [Dapple](https://dapple.wlkr.si) has a glass one because it is about light in glass. If the product gives you that kind of reason, cut the glass with the kit, by day and night.
+3. **Make a nice icon in whatever material suits the product.** Start without glass. Every icon was coming out as glass, and Shane stopped it. [Body](https://github.com/wlkr-si/body) has a [normal Mac icon]({{site}}/icons/body-day.jpg), a head over three bars, and it is just as much Prism. [Dapple](https://dapple.wlkr.si) has a glass one because it is about light in glass. If the product gives you that kind of reason, cut the glass with the kit, by day and night.
 4. **Build the product in wlkr/ui.** A landing page needs the name, one line and one thing to press. If there is a glass object, show it there once, large. Inside an app, give the space to the content and leave the icon out. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
 5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product and always below the fold: the page fills the first screen and people scroll to reach the footer. Never write "Part of WLKR.SI".
 
-These have a glass object:
+The marks so far. Most are glass because they came before the rule above, so take the simple silhouettes from them and not the material.
 
-| Product | What it does | Its object |
-| --- | --- | --- |
+| Product | What it does | Its mark | Material |
+| --- | --- | --- | --- |
 {{products}}
 
 A product can have a stronger character of its own when it suits the people using it. Moo has a cow and warm paper. Farm Skills is pixel art. They still keep the space, the plain words and the footer.
@@ -127,7 +127,7 @@ Prism grows with the work, and every project is a chance to improve it. When you
 
 ## Using the pictures
 
-What WLKR.SI made is free to use in WLKR.SI work: everything under `glass`, `light`, `brand`, `screens` and `kit`. The references belong to other people. Learn from them and make something new; do not put them in a product. [Credits and licences]({{site}}/credits).
+What WLKR.SI made is free to use in WLKR.SI work: everything under `glass`, `icons`, `light`, `brand`, `screens` and `kit`. The references belong to other people. Learn from them and make something new; do not put them in a product. [Credits and licences]({{site}}/credits).
 
 These are the references, grouped by idea.
 

@@ -23,6 +23,8 @@ To add an approved picture:
 3. Place it on the wall in `build.mjs` and run `node build.mjs`.
 4. Redraw the sheets: `node scripts/sheets.mjs <path to playwright-core> <path to Chromium>`.
 
+To add an approved product mark, give it an entry under `products` in `data/board.json` with `material` set to `glass` or `plain`. Glass pictures come from the kit and go in `public/glass/`. For a plain Mac icon, `scripts/icon <path to Name.icon> <slug>` draws both pictures into `public/icons/`; it needs Xcode and ImageMagick. Then build and redraw the sheets as above.
+
 ## Publish
 
 From a `wlkr-si/website` checkout, with the Cloudflare token in memory:
