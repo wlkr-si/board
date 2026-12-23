@@ -97,6 +97,13 @@
       "is": "music composed by AI models",
       "object": "five bars of sound",
       "url": "https://bach.wlkr.si"
+    },
+    {
+      "slug": "dapple",
+      "title": "Dapple",
+      "is": "writes anything in glass, then lights it, drops it and smashes it",
+      "object": "a leaf in clear glass, with light bending through it",
+      "url": "https://dapple.wlkr.si"
     }
   ],
   "pictures": [

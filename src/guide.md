@@ -74,7 +74,7 @@ Two products from here should look related and never look the same. What they sh
 4. **Build the product in wlkr/ui.** A landing page needs the name, one line and one thing to press. If there is a glass object, show it there once, large. Inside an app, give the space to the content and leave the icon out. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
 5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product and always below the fold: the page fills the first screen and people scroll to reach the footer. Never write "Part of WLKR.SI".
 
-These are the icons our products ship with. Each has its own colours and its own idea, and none of these six is glass.
+These are the icons our products ship with. Each has its own colours and its own idea. Only Dapple's is glass, because glass and light are what Dapple is about.
 
 | Product | What it does | Its icon |
 | --- | --- | --- |
