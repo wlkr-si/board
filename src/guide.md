@@ -60,11 +60,13 @@ If none of them fits, find a fifth: real light, doing something true to the prod
 
 ### Glass
 
-For a thing: a name, a symbol, a product's object. It is clear, cut with a bevel, lit from the upper left, and throws a small rainbow to the lower right. Rainbows come from flat facets, so cut shapes the way the letters in the name are cut: pointed ends and two sides meeting in a ridge. Round rods only turn grey. In the kit, a `bevel` wider than half the shape gives the ridge.
+For a thing: a name, a symbol, a product's object. It is clear crystal, cut on both faces, lit from the upper left, and throws its rainbows to the lower right. Rainbows come from flat facets, so cut shapes the way the letters in the name are cut: pointed ends and two sides meeting in a ridge. Stars, rings and slim shapes work too. Deep inner corners, like the top of a heart, can show rough facets.
 
 An object can do what its product does. On the Bach Bench home page, [glass bars]({{site}}/glass/bach-bench-day.jpg) rise and fall with the notes that are playing.
 
-[kit/example.html]({{site}}/kit/example.html) cuts any SVG path into glass, by day and night. Save it with [kit/light.js]({{site}}/kit/light.js) in the same folder, then change `path`, and `box` to fit around it with room for the rainbow. Draw overlapping parts in the same direction, or they cut holes in each other. It needs WebGL 2, so save each finished canvas with `toBlob` and show that still underneath, or in place of it.
+There is one glass, and it is [Cut glass](https://ui.wlkr.si/components/cut-glass) in wlkr/ui. Use it as it is and never write another renderer; to improve the glass, improve it there. In React, install the component. Anywhere else, save [cut-glass.js](https://ui.wlkr.si/cut-glass.js) with your site and put an SVG inside `<wlkr-glass>`, as [kit/example.html]({{site}}/kit/example.html) does. Each path is one piece of glass. Leave about one height of empty page around it for the light, on nearly white or nearly black.
+
+It draws only while the light moves, and sets its own detail for slower devices. For a still picture, such as a share card or a wallpaper, run `pnpm glass --help` in the [wlkr/ui repository](https://github.com/wlkr-si/ui).
 
 ### Sunlight
 

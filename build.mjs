@@ -6,7 +6,7 @@ const site = 'https://board.wlkr.si'
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
 const save = (path, text) => writeFile(new URL('public/' + path, import.meta.url), text)
 const board = JSON.parse(await read('data/board.json'))
-const [css, hero, guide, index] = await Promise.all(['src/page.css', 'src/hero.js', 'src/guide.md', 'src/llms.txt'].map(read))
+const [css, guide, index] = await Promise.all(['src/page.css', 'src/guide.md', 'src/llms.txt'].map(read))
 const symbol = await read('public/brand/wlkr-si-symbol.svg')
 const name = await read('public/brand/wlkr-si-name.svg')
 const html = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
@@ -61,7 +61,7 @@ const night = wall([
 const family = (theme) =>
   `<div class="fam">${board.products.map(({ slug, title, object }) => `<figure><a href="/icons/${slug}-${theme}.jpg"><img src="/icons/${slug}-${theme}.jpg" width="1080" height="1080" alt="${html(`${title}: ${object}`)}" loading="lazy"></a><figcaption>${title}</figcaption></figure>`).join('')}</div>`
 const word = (theme) =>
-  `<img src="/glass/name-${theme}.jpg" alt="" width="2480" height="1120"><canvas data-name${theme === 'night' ? ' data-night' : ''} aria-hidden="true"></canvas>`
+  `<img src="/glass/name-${theme}.jpg" alt="" width="2480" height="1120"><wlkr-glass shape="name"></wlkr-glass>`
 const inline = (svg, attributes) => svg.replace(/^<svg /, `<svg ${attributes} `).replace(/ (width|height|role|aria-label)="[^"]*"/g, (match, key) => (attributes.includes(key + '=') && attributes.includes(match.trim()) ? match : '')).replace(/<title>.*?<\/title>/, '')
 const footer = '<wlkr-footer github="https://github.com/wlkr-si/board"></wlkr-footer>'
 const head = (title, description) => `<!doctype html>
@@ -105,13 +105,10 @@ ${family('night')}
 <div class="hero" style="min-height:0"><h1 aria-hidden="true">${word('night')}</h1></div>
 ${footer}
 </section>
-<script src="/kit/light.js" defer></script>
-<script src="/kit/letters.js" defer></script>
-<script src="/hero.js" defer></script>
+<script type="module" src="/kit/cut-glass.js"></script>
 </body>
 </html>
 `)
-await save('hero.js', hero)
 
 const credit = (item) => `${item.licenceUrl ? `<a href="${item.licenceUrl}">${item.licence}</a>` : item.licence}`
 await save('credits.html', `${head('Credits, Prism', 'Who made every picture on the Prism board, and its licence.')}<body>

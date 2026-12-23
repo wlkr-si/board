@@ -7,57 +7,30 @@
 <link rel="icon" href="/favicon.svg">
 <title>Glass from any path</title>
 <style>
-  body { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); min-height: 100svh; background: #fff; }
-  figure { margin: 0; display: grid; place-items: center; }
-  figure + figure { background: #010101; }
-  canvas { display: block; width: 100%; max-width: 560px; aspect-ratio: 1; }
+  body { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); min-height: 100svh; }
+  section { display: grid; place-items: center; overflow: clip; }
+  .day { --wlkr-surface-page: #ffffff; background: #ffffff; }
+  .night { --wlkr-surface-page: #010101; background: #010101; }
+  wlkr-glass { width: min(46%, 220px); }
 </style>
-<script src="light.js"></script>
+<script type="module" src="cut-glass.js"></script>
 </head>
 <body>
-<figure><canvas role="img" aria-label="A bell in clear glass by day"></canvas></figure>
-<figure><canvas data-night role="img" aria-label="The same bell by night"></canvas></figure>
-<script>
-const shape = {
-  path: 'M0 -92C8 -92 13 -86 12 -78C44 -68 50 -36 54 2C57 28 66 40 80 52C86 58 82 66 74 66L-74 66C-82 66 -86 58 -80 52C-66 40 -57 28 -54 2C-50 -36 -44 -68 -12 -78C-13 -86 -8 -92 0 -92ZM14 86A14 14 0 1 1 -14 86A14 14 0 1 1 14 86Z',
-  box: [-135, -135, 270, 270],
-  bevel: 26,
-}
-
-const glass = (canvas, { path, box, bevel }, { night = false, sun = [0.55, -0.62] } = {}) => {
-  const scale = Math.min(2, devicePixelRatio || 1)
-  const width = canvas.clientWidth
-  const height = canvas.clientHeight
-  const unit = width / box[2]
-  const w = Math.round(width * scale)
-  const h = Math.round(height * scale)
-  const draw = (x) => {
-    x.scale(scale * unit, scale * unit)
-    x.translate(-box[0], -box[1])
-    x.fill(new Path2D(path))
-  }
-  light(canvas, {
-    scale,
-    sun,
-    night,
-    wall: light.page(w, h, null, night ? '#010101' : '#ffffff'),
-    height: light.cast(draw, w, h, bevel * unit * scale),
-    back: 0,
-    gap: 46 * unit,
-    fan: 0.5,
-    disp: 0.15,
-    soft: 0.95,
-    density: 1,
-    glow: 0.8,
-    strength: 0.6,
-    stain: night ? [0.002, 0.001, 0.0005] : [0.012 / unit, 0.0044 / unit, 0.0038 / unit],
-  })
-}
-
-const show = () => document.querySelectorAll('canvas').forEach((canvas) => glass(canvas, shape, { night: 'night' in canvas.dataset }))
-show()
-let wait
-addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(show, 200) })
-</script>
+<section class="day">
+  <wlkr-glass label="A bell in clear glass by day">
+    <svg viewBox="-81 -92 162 192">
+      <path d="M0 -92C8 -92 13 -86 12 -78C44 -68 50 -36 54 2C57 28 66 40 80 52C86 58 82 66 74 66L-74 66C-82 66 -86 58 -80 52C-66 40 -57 28 -54 2C-50 -36 -44 -68 -12 -78C-13 -86 -8 -92 0 -92Z"/>
+      <path d="M14 86A14 14 0 1 1 -14 86A14 14 0 1 1 14 86Z"/>
+    </svg>
+  </wlkr-glass>
+</section>
+<section class="night">
+  <wlkr-glass label="A bell in clear glass by night">
+    <svg viewBox="-81 -92 162 192">
+      <path d="M0 -92C8 -92 13 -86 12 -78C44 -68 50 -36 54 2C57 28 66 40 80 52C86 58 82 66 74 66L-74 66C-82 66 -86 58 -80 52C-66 40 -57 28 -54 2C-50 -36 -44 -68 -12 -78C-13 -86 -8 -92 0 -92Z"/>
+      <path d="M14 86A14 14 0 1 1 -14 86A14 14 0 1 1 14 86Z"/>
+    </svg>
+  </wlkr-glass>
+</section>
 </body>
 </html>
