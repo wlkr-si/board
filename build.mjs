@@ -28,6 +28,10 @@ const screen = (page, theme, ratio) =>
   page === 'ui'
     ? tile(ratio, `/screens/wlkr-ui-${theme}.jpg`, 'wlkr/ui', 'the ground everything stands on', `The wlkr/ui home page in ${theme} mode`, 'https://ui.wlkr.si', '', theme === 'light')
     : tile(ratio, `/screens/wlkr-si-${theme}.jpg`, 'wlkr.si', 'one line, one glass name', `The wlkr.si home page in ${theme} mode`, 'https://wlkr.si', '', theme === 'light')
+const way = (slug, theme, ratio, focus) => {
+  const item = board.ways.find((each) => each.slug === slug)
+  return tile(ratio, `/ways/${slug}-${theme}.jpg`, item.title, item.note, `${item.title}, by ${theme}: ${item.note}`, item.see, focus, theme === 'day')
+}
 const say = (id, ratio) => `<h2 class="p say" style="--a:${ratio}">${idea[id].title}</h2>`
 const wall = (rows) => `<div class="wall">\n${rows.map((row) => `<div class="row">${row.join('')}</div>`).join('\n')}\n</div>`
 
@@ -40,6 +44,8 @@ const day = wall([
   [say('line', 0.85), ref('kings-college-vault', 1.333), ref('scissor-arch', 0.75), ref('lily-comb', 0.716)],
   [ref('haiku', 1.332), ref('tassel-stair', 1), ref('sunbeams', 0.84)],
   [ref('pine-trees', 2.1), say('haze', 0.75), ref('landscape', 1.05), ref('fog-bridge', 1.3)],
+  [way('sunlight', 'day', 1.6), '<h2 class="p say" style="--a:0.72">Light without glass</h2>', way('cloud', 'day', 1.5)],
+  [way('line', 'day', 2.7, '50% 72%')],
   [own('ribbon', 'light', 3)],
   [own('veil', 'light', 2), screen('si', 'light', 1.6)],
 ])
@@ -48,6 +54,8 @@ const night = wall([
   [ref('moon-jellyfish', 1.5), ref('snowflake', 1), ref('himanthalia', 0.728), ref('kagoshima', 0.749)],
   [screen('si', 'dark', 1.6), screen('ui', 'dark', 1.6)],
   [ref('ice-and-atmosphere', 1), ref('ferns', 0.775), own('veil', 'dark', 2), ref('spumellaria', 0.705)],
+  [way('sunlight', 'night', 1.6), way('cloud', 'night', 1.5)],
+  [way('line', 'night', 2.7, '50% 72%')],
   [own('river', 'dark', 3)],
 ])
 const family = (theme) =>
@@ -126,6 +134,7 @@ ${footer}
 const fill = (text) =>
   text
     .replace('{{ideas}}', () => board.ideas.map(({ title, note, screen }) => `### ${title}\n\n${note} ${screen}`).join('\n\n'))
+    .replace('{{ways}}', () => board.ways.map(({ slug, title, is, use, see }) => `| **${title}** | ${is} [Day](${site}/ways/${slug}-day.jpg), [night](${site}/ways/${slug}-night.jpg), [live](${see.startsWith('/') ? site + see : see}) | ${use} |`).join('\n'))
     .replace('{{products}}', () => board.products.map(({ slug, title, is, object, url }) => `| [${title}](${url}) | ${is[0].toUpperCase() + is.slice(1)} | ${object[0].toUpperCase() + object.slice(1)}. [Day](${site}/icons/${slug}-day.jpg), [night](${site}/icons/${slug}-night.jpg) |`).join('\n'))
     .replace('{{references}}', () => board.ideas.map(({ id, title }) => `**${title}**\n\n${board.pictures.filter((item) => item.idea === id).map((item) => `- [${item.title}](${site}/pictures/${item.slug}.jpg), ${item.maker}. ${item.why}`).join('\n')}`).join('\n\n'))
     .replace('{{also}}', () => board.also.map((item) => `- [${item.title}](${item.url}), ${item.maker}. ${item.why}`).join('\n'))
@@ -144,6 +153,7 @@ await save('board.json', JSON.stringify({
   ours: {
     use: 'Free to use in WLKR.SI work.',
     light: board.light.map((item) => ({ ...item, images: themes('light', item.slug, ['light', 'dark'], 'png') })),
+    ways: board.ways.map((item) => ({ ...item, images: themes('ways', item.slug, ['day', 'night'], 'jpg') })),
     products: board.products.map((item) => ({ ...item, images: themes('icons', item.slug, ['day', 'night'], 'jpg') })),
     name: themes('glass', 'name', ['day', 'night'], 'jpg'),
     symbol: themes('glass', 'symbol', ['day', 'night'], 'jpg'),

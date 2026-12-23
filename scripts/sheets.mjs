@@ -32,6 +32,8 @@ const mark = ({ slug, title }, theme) => pair(`icons/${slug}-${theme}.jpg`, titl
 const sheets = {
   ours: page(false, 'Prism, our own work', [
     row(pair('glass/name-day.jpg', 'The name, by day', 2.214), pair('glass/name-night.jpg', 'The name, by night', 2.214)),
+    row(...board.ways.map((item) => pair(`ways/${item.slug}-day.jpg`, item.title + ', no glass', 1.6))),
+    row(...board.ways.map((item) => pair(`ways/${item.slug}-night.jpg`, item.title + ', by night', 1.6))),
     row(...board.products.map((item) => mark(item, 'day')), pair('glass/symbol-day.jpg', 'The symbol', 1)),
     row(...board.products.map((item) => mark(item, 'night')), pair('glass/symbol-night.jpg', 'The symbol, by night', 1)),
     row(...board.light.map((item) => pair(`light/${item.slug}-light.webp`, item.title + ', light only, no glass', 3))),

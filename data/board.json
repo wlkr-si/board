@@ -55,6 +55,32 @@
       "why": "Light folded like thin cloth."
     }
   ],
+  "ways": [
+    {
+      "slug": "sunlight",
+      "title": "Sunlight",
+      "note": "white light through a window, splitting at its edges",
+      "is": "A plain white room or object, lit through a window. The light splits into colour at its edges and moves with the pointer.",
+      "use": "The product is about a place, a thing or a time of day.",
+      "see": "/kit/ways/sunlight.html"
+    },
+    {
+      "slug": "cloud",
+      "title": "Cloud",
+      "note": "many small points that gather into the thing",
+      "is": "Many small points. They open as a cloud, with colour at the edge the way real clouds have it, and gather into the thing itself.",
+      "use": "The product makes one thing out of many small pieces: a scan, data, search, messages.",
+      "see": "https://kumo.wlkr.si"
+    },
+    {
+      "slug": "line",
+      "title": "One line",
+      "note": "a single stroke that never breaks",
+      "is": "One unbroken stroke that draws the subject. Light falls from the part that matters.",
+      "use": "The product measures, writes, connects or explains, or the page has to stay very light.",
+      "see": "/kit/ways/line.html"
+    }
+  ],
   "products": [
     {
       "slug": "body",
@@ -75,7 +101,7 @@
       "title": "Kumo",
       "is": "measures rooms from a phone scan",
       "object": "a K built from small squares",
-      "url": "https://github.com/wlkr-si/kumo"
+      "url": "https://kumo.wlkr.si"
     },
     {
       "slug": "knell",
