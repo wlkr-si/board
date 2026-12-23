@@ -88,7 +88,7 @@
       "slug": "bach-bench",
       "title": "Bach Bench",
       "is": "music composed by AI models",
-      "object": "eight bars of sound",
+      "object": "eight bars of sound, which rise and fall with the music",
       "url": "https://bach.wlkr.si"
     }
   ],

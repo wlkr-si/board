@@ -42,7 +42,9 @@ Light mode is the core. Design it first, then turn the lights off: same layout, 
 
 There are two materials. Use one at a time.
 
-**Glass** is for a thing: a name, a symbol, a product's object. It is clear, cut with a bevel, lit from the upper left, and throws a small rainbow to the lower right.
+**Glass** is for a thing: a name, a symbol, a product's object. It is clear, cut with a bevel, lit from the upper left, and throws a small rainbow to the lower right. Rainbows come from flat facets, so cut shapes the way the letters in the name are cut: pointed ends and two sides meeting in a ridge. Round rods only turn grey. In the kit, a `bevel` wider than half the shape gives the ridge.
+
+An object can do what its product does. The Bach Bench bars rise and fall with the notes that are playing.
 
 **Light** is for atmosphere: a banner, a cover, a background with nothing on top. It has no object in it and no text over it. Ribbon, River and Veil are ready to use, in light and dark, at 3000 × 1000.
 
