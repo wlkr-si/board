@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "ideas": [
     {
       "id": "cast",
@@ -55,12 +55,21 @@
       "why": "Light folded like thin cloth."
     }
   ],
-  "glass": [
+  "products": [
+    {
+      "slug": "body",
+      "title": "Body",
+      "is": "one understanding of you and your machines, for every agent",
+      "object": "a head over three level bars",
+      "material": "plain",
+      "url": "https://github.com/wlkr-si/body"
+    },
     {
       "slug": "murrine",
       "title": "Murrine",
       "is": "a programming language for agents",
       "object": "a slice of patterned glass cane, which is what the word means",
+      "material": "glass",
       "url": "https://murrine.wlkr.si"
     },
     {
@@ -68,6 +77,7 @@
       "title": "Kumo",
       "is": "measures rooms from a phone scan",
       "object": "a cloud, which is what the word means",
+      "material": "glass",
       "url": "https://github.com/wlkr-si/kumo"
     },
     {
@@ -75,6 +85,7 @@
       "title": "Knell",
       "is": "an auto clicker",
       "object": "a bell",
+      "material": "glass",
       "url": "https://wlkr.si/knell"
     },
     {
@@ -82,6 +93,7 @@
       "title": "Moo",
       "is": "tracks feeds for nursing mothers",
       "object": "a drop of milk",
+      "material": "glass",
       "url": "https://moo.wlkr.si"
     },
     {
@@ -89,6 +101,7 @@
       "title": "Bach Bench",
       "is": "music composed by AI models",
       "object": "eight bars of sound, which rise and fall with the music",
+      "material": "glass",
       "url": "https://bach.wlkr.si"
     }
   ],

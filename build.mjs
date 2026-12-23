@@ -50,8 +50,11 @@ const night = wall([
   [ref('ice-and-atmosphere', 1), ref('ferns', 0.775), own('veil', 'dark', 2), ref('spumellaria', 0.705)],
   [own('river', 'dark', 3)],
 ])
+const folder = { glass: 'glass', plain: 'icons' }
+const material = { glass: 'in clear glass', plain: 'as a normal app icon, with no glass' }
+for (const item of board.products) if (!folder[item.material]) throw new Error(item.slug + ' needs a material: glass or plain')
 const family = (theme) =>
-  `<div class="fam">${board.glass.map(({ slug, title, object }) => `<figure><a href="/glass/${slug}-${theme}.jpg"><img src="/glass/${slug}-${theme}.jpg" width="1080" height="1080" alt="${html(`${title}: ${object}, in clear glass`)}" loading="lazy"></a><figcaption>${title}</figcaption></figure>`).join('')}</div>`
+  `<div class="fam">${board.products.map(({ slug, title, object, material: made }) => `<figure><a href="/${folder[made]}/${slug}-${theme}.jpg"><img src="/${folder[made]}/${slug}-${theme}.jpg" width="1080" height="1080" alt="${html(`${title}: ${object}, ${material[made]}`)}" loading="lazy"></a><figcaption>${title}</figcaption></figure>`).join('')}</div>`
 const word = (theme) =>
   `<img src="/glass/name-${theme}.jpg" alt="" width="2480" height="1120"><canvas data-name${theme === 'night' ? ' data-night' : ''} aria-hidden="true"></canvas>`
 const inline = (svg, attributes) => svg.replace(/^<svg /, `<svg ${attributes} `).replace(/ (width|height|role|aria-label)="[^"]*"/g, (match, key) => (attributes.includes(key + '=') && attributes.includes(match.trim()) ? match : '')).replace(/<title>.*?<\/title>/, '')
@@ -116,7 +119,7 @@ ${board.ideas.map(({ id, title }) => `<h2>${title}</h2><ul>${board.pictures.filt
 <p>Their owners keep the rights, so these are links only.</p>
 <ul>${board.also.map((item) => `<li class="plain"><a href="${html(item.url)}">${html(item.title)}</a>, ${html(item.maker)}<small>${html(item.why)}</small></li>`).join('')}</ul>
 <h2>Made by WLKR.SI</h2>
-<p>The glass, the light pieces, the name and the symbol. Geist is by Vercel, under the <a href="/fonts/LICENSE.txt">SIL Open Font License</a>.</p>
+<p>The product marks, the light pieces, the name and the symbol. Geist is by Vercel, under the <a href="/fonts/LICENSE.txt">SIL Open Font License</a>.</p>
 </main>
 ${footer}
 </body>
@@ -126,7 +129,7 @@ ${footer}
 const fill = (text) =>
   text
     .replace('{{ideas}}', () => board.ideas.map(({ title, note, screen }) => `### ${title}\n\n${note} ${screen}`).join('\n\n'))
-    .replace('{{products}}', () => board.glass.map(({ slug, title, is, object, url }) => `| [${title}](${url}) | ${is[0].toUpperCase() + is.slice(1)} | ${object[0].toUpperCase() + object.slice(1)}. [Day](${site}/glass/${slug}-day.jpg), [night](${site}/glass/${slug}-night.jpg) |`).join('\n'))
+    .replace('{{products}}', () => board.products.map(({ slug, title, is, object, material: made, url }) => `| [${title}](${url}) | ${is[0].toUpperCase() + is.slice(1)} | ${object[0].toUpperCase() + object.slice(1)}. [Day](${site}/${folder[made]}/${slug}-day.jpg), [night](${site}/${folder[made]}/${slug}-night.jpg) | ${made === 'glass' ? 'Glass' : 'Plain'} |`).join('\n'))
     .replace('{{references}}', () => board.ideas.map(({ id, title }) => `**${title}**\n\n${board.pictures.filter((item) => item.idea === id).map((item) => `- [${item.title}](${site}/pictures/${item.slug}.jpg), ${item.maker}. ${item.why}`).join('\n')}`).join('\n\n'))
     .replace('{{also}}', () => board.also.map((item) => `- [${item.title}](${item.url}), ${item.maker}. ${item.why}`).join('\n'))
     .replaceAll('{{site}}', site)
@@ -144,7 +147,7 @@ await save('board.json', JSON.stringify({
   ours: {
     use: 'Free to use in WLKR.SI work.',
     light: board.light.map((item) => ({ ...item, images: themes('light', item.slug, ['light', 'dark'], 'png') })),
-    glass: board.glass.map((item) => ({ ...item, images: themes('glass', item.slug, ['day', 'night'], 'jpg') })),
+    products: board.products.map((item) => ({ ...item, images: themes(folder[item.material], item.slug, ['day', 'night'], 'jpg') })),
     name: themes('glass', 'name', ['day', 'night'], 'jpg'),
     symbol: themes('glass', 'symbol', ['day', 'night'], 'jpg'),
     screens: { 'wlkr/ui': themes('screens', 'wlkr-ui', ['light', 'dark'], 'jpg'), 'wlkr.si': themes('screens', 'wlkr-si', ['light', 'dark'], 'jpg') },
