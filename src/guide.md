@@ -63,7 +63,7 @@ Two products from here should look related and never look the same. What they sh
 2. **Find its object.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw.
 3. **Cut it in glass** with the kit, by day and night. Check it still reads at 32 pixels.
 4. **Build the product in wlkr/ui** and let the object appear once, large. A landing page needs the name, one line, one thing to press and the object. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
-5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product. Never write "Part of WLKR.SI".
+5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product and always below the fold: the page fills the first screen and people scroll to reach the footer. Never write "Part of WLKR.SI".
 
 | Product | What it does | Its object |
 | --- | --- | --- |
