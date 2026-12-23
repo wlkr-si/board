@@ -61,47 +61,41 @@
       "title": "Body",
       "is": "one understanding of you and your machines, for every agent",
       "object": "a head over three level bars",
-      "material": "plain",
       "url": "https://github.com/wlkr-si/body"
     },
     {
       "slug": "murrine",
       "title": "Murrine",
       "is": "a programming language for agents",
-      "object": "a slice of patterned glass cane, which is what the word means",
-      "material": "glass",
+      "object": "a disc of coloured panes, with an M in the gaps between them",
       "url": "https://murrine.wlkr.si"
     },
     {
       "slug": "kumo",
       "title": "Kumo",
       "is": "measures rooms from a phone scan",
-      "object": "a cloud, which is what the word means",
-      "material": "glass",
+      "object": "a K built from small squares",
       "url": "https://github.com/wlkr-si/kumo"
     },
     {
       "slug": "knell",
       "title": "Knell",
       "is": "an auto clicker",
-      "object": "a bell",
-      "material": "glass",
+      "object": "a white bell with two eyes and an orange clapper",
       "url": "https://wlkr.si/knell"
     },
     {
       "slug": "moo",
       "title": "Moo",
       "is": "tracks feeds for nursing mothers",
-      "object": "a drop of milk",
-      "material": "glass",
+      "object": "a heart among cow spots",
       "url": "https://moo.wlkr.si"
     },
     {
       "slug": "bach-bench",
       "title": "Bach Bench",
       "is": "music composed by AI models",
-      "object": "eight bars of sound, which rise and fall with the music",
-      "material": "glass",
+      "object": "five bars of sound",
       "url": "https://bach.wlkr.si"
     }
   ],

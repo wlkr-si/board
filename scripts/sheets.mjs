@@ -28,7 +28,7 @@ const ideas = (ids, dark) => ids.map((id) => {
   return `<h2>${title}</h2>${line(items.slice(0, half), rest)}${items.length > half ? line(items.slice(half)) : ''}`
 }).join('')
 const pair = (path, label, ratio) => cell(path, label, ratio)
-const mark = ({ slug, title, material }, theme) => pair(`${material === 'glass' ? 'glass' : 'icons'}/${slug}-${theme}.jpg`, title + (theme === 'night' ? ', by night' : material === 'glass' ? '' : ', no glass'), 1)
+const mark = ({ slug, title }, theme) => pair(`icons/${slug}-${theme}.jpg`, title + (theme === 'night' ? ', by night' : ''), 1)
 const sheets = {
   ours: page(false, 'Prism, our own work', [
     row(pair('glass/name-day.jpg', 'The name, by day', 2.214), pair('glass/name-night.jpg', 'The name, by night', 2.214)),

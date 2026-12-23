@@ -1,22 +1,47 @@
 #!/bin/bash
 set -euo pipefail
-[ $# -eq 2 ] || { echo "Usage: scripts/icon <path to Name.icon> <product slug>" >&2; exit 64; }
-source=$1
-slug=$2
+[ $# -ge 2 ] || { echo "Usage: scripts/icon <product slug> <day art> [night art] [size]   art is a .icon, .svg or .png" >&2; exit 64; }
+slug=$1
+day=$2
+night=${3:-$2}
+size=${4:-600}
 cd "$(dirname "$0")/.."
 tool="$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p public/icons
-draw() {
-  "$tool" "$source" --export-image --output-file "$work/$1.png" --platform macOS --rendition "$2" --width 1024 --height 1024 --scale 1 >/dev/null
-  sips --matchTo "/System/Library/ColorSync/Profiles/sRGB Profile.icc" "$work/$1.png" >/dev/null
-  magick "$work/$1.png" -resize 600x600 "$work/$1.png"
+compose() {
+  "$tool" "$1" --export-image --output-file "$2" --platform macOS --rendition "$3" --width 1024 --height 1024 --scale 1 >/dev/null
+  sips --matchTo "/System/Library/ColorSync/Profiles/sRGB Profile.icc" "$2" >/dev/null
 }
-draw day Default
-draw night Dark
-magick -size 1080x1080 xc:'#ffffff' \
-  \( "$work/day.png" -background '#010101' -shadow 20x26+0+0 \) -gravity center -geometry +0+22 -composite \
-  "$work/day.png" -gravity center -geometry +0+0 -composite -strip -quality 90 "public/icons/$slug-day.jpg"
-magick -size 1080x1080 xc:'#010101' \
-  "$work/night.png" -gravity center -composite -strip -quality 90 "public/icons/$slug-night.jpg"
+draw() {
+  local art=$1 name=$2 look=$3 paper=$4 shaped=yes
+  case $art in
+    *.icon) compose "$art" "$work/$name.png" "$look" ;;
+    *)
+      if [[ $art = *.svg ]]; then
+        perl -0pe 's{<svg\b([^>]*)>}{my $a = $1; $a =~ s/\s(?:width|height)="[^"]*"//g; qq(<svg$a width="1024" height="1024">)}e' "$art" >"$work/$name.svg"
+        sips -s format png "$work/$name.svg" --out "$work/$name.png" >/dev/null
+      else
+        magick "$art" -resize 1024x1024 "PNG32:$work/$name.png"
+      fi
+      if [ "$(magick "$work/$name.png" -format '%[opaque]' info: | tr '[:upper:]' '[:lower:]')" = true ]; then
+        mkdir -p "$work/shape.icon/Assets"
+        printf '%s' '{"fill":{"solid":"extended-srgb:1.0,1.0,1.0,1.0"},"groups":[],"supported-platforms":{"squares":["macOS"]}}' >"$work/shape.icon/icon.json"
+        compose "$work/shape.icon" "$work/shape.png" Default
+        magick "$work/$name.png" \( "$work/shape.png" -alpha extract \) -alpha off -compose copy-opacity -composite "$work/$name.png"
+      else
+        shaped=no
+      fi
+      ;;
+  esac
+  magick "$work/$name.png" -resize "${size}x${size}" "$work/$name.png"
+  if [ $name = day ] && [ $shaped = yes ]; then
+    magick -size 1080x1080 "xc:$paper" \( "$work/$name.png" -background '#010101' -shadow 20x26+0+0 \) -gravity center -geometry +0+22 -composite "PNG24:$work/paper.png"
+  else
+    magick -size 1080x1080 "xc:$paper" "PNG24:$work/paper.png"
+  fi
+  magick "PNG24:$work/paper.png" "$work/$name.png" -gravity center -geometry +0+0 -composite -colorspace sRGB -type TrueColor -strip -quality 90 "public/icons/$slug-$name.jpg"
+}
+draw "$day" day Default '#ffffff'
+draw "$night" night Dark '#010101'
