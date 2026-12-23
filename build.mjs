@@ -76,12 +76,12 @@ ${css}</style>
 </head>
 `
 
-await save('index.html', `${head('WLKR.SI board', 'How things from WLKR.SI look and feel. Agents: read /guide.md first.')}<body>
+await save('index.html', `${head('Prism, the WLKR.SI design system', 'How things from WLKR.SI look and feel. Agents: read /guide.md first.')}<body>
 <main>
 <header class="hero">
   <h1 aria-label="WLKR.SI">${word('day')}</h1>
-  <p>Take away until the light gets in.</p>
-  <nav aria-label="Board"><a href="/guide.md">Guide for agents</a><a href="/sheets/ours.jpg">On one page</a><a href="/credits">Credits</a></nav>
+  <p><strong>Prism</strong> Take away until the light gets in.</p>
+  <nav aria-label="Prism"><a href="/guide.md">Guide for agents</a><a href="/sheets/ours.jpg">On one page</a><a href="/credits">Credits</a></nav>
 </header>
 ${day}
 ${family('day')}
@@ -106,9 +106,9 @@ ${footer}
 await save('hero.js', hero)
 
 const credit = (item) => `${item.licenceUrl ? `<a href="${item.licenceUrl}">${item.licence}</a>` : item.licence}`
-await save('credits.html', `${head('Credits, WLKR.SI board', 'Who made every picture on the WLKR.SI board, and its licence.')}<body>
+await save('credits.html', `${head('Credits, Prism', 'Who made every picture on the Prism board, and its licence.')}<body>
 <main class="credits">
-<a href="/" aria-label="WLKR.SI board">${inline(symbol, 'height="22" aria-hidden="true"')}</a>
+<a href="/" aria-label="Prism">${inline(symbol, 'height="22" aria-hidden="true"')}</a>
 <h1>Credits</h1>
 <p>These pictures belong to the people who made them. They are resized here, and some are cropped. Adapted Creative Commons pictures keep the licence they came with.</p>
 ${board.ideas.map(({ id, title }) => `<h2>${title}</h2><ul>${board.pictures.filter((item) => item.idea === id).map((item) => `<li id="${item.slug}"><a href="/pictures/${item.slug}.jpg"><img src="/pictures/${item.slug}.jpg" alt="" loading="lazy" width="64" height="64"></a><div><a href="${html(item.page)}">${html(item.title)}</a>, ${html(item.maker)}<small>${html(item.why)} ${item.photo ? `Photo: ${html(item.photo)}. ` : ''}${credit(item)}.</small></div></li>`).join('')}</ul>`).join('\n')}
@@ -135,7 +135,7 @@ await save('llms.txt', fill(index))
 await save('robots.txt', 'User-agent: *\nAllow: /\n')
 const themes = (folder, slug, pair, end) => Object.fromEntries(pair.map((theme) => [theme, `${site}/${folder}/${slug}-${theme}.${end}`]))
 await save('board.json', JSON.stringify({
-  title: 'WLKR.SI board',
+  title: 'Prism, the WLKR.SI design system',
   updated: board.updated,
   idea: 'Take away until the light gets in.',
   guide: site + '/guide.md',

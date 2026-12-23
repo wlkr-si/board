@@ -1,6 +1,6 @@
-# WLKR.SI board
+# Prism
 
-How things from WLKR.SI look and feel, on one link for people and agents: [board.wlkr.si](https://board.wlkr.si).
+The WLKR.SI design system: the taste and feeling everything from the studio shares, on one link for people and agents: [board.wlkr.si](https://board.wlkr.si). The components it is built with are [wlkr/ui](https://ui.wlkr.si).
 
 Point an agent at it with: `Read https://board.wlkr.si/guide.md before you design anything.`
 
