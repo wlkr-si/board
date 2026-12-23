@@ -19,7 +19,7 @@ canvas { display: block; }
 .p i { display: block; font-style: normal; font-weight: 400; opacity: .8; }
 .p:focus-visible span { opacity: 1; }
 .say { display: flex; align-items: flex-end; font-weight: 600; font-size: clamp(22px, 2.5vw, 38px); line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; overflow: visible; }
-.fam { display: grid; grid-template-columns: repeat(6, 1fr); padding: clamp(90px, 13vw, 200px) var(--side); }
+.fam { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: clamp(90px, 13vw, 200px) var(--side); }
 .fam figcaption { text-align: center; font-weight: 500; font-size: 14px; }
 .mark { padding: 0 var(--side) clamp(90px, 12vw, 190px); display: grid; justify-items: center; }
 .name { display: block; width: min(980px, 100%); height: auto; }
@@ -37,7 +37,8 @@ wlkr-footer { --wlkr-content-secondary: var(--soft); }
   .p span { font-size: 11px; line-height: 14px; padding: 26px 8px 7px; }
   .p i { display: none; }
   .hero { min-height: 74svh; }
-  .fam { grid-template-columns: repeat(3, 1fr); row-gap: 26px; }
+  .fam { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 26px; }
+  .fam figure { width: 25%; }
   .dusk h2 { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .p span { transition: none; } }
