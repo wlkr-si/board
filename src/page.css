@@ -1,5 +1,5 @@
 @font-face { font-family: Geist; src: url("/fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-:root { --page: #ffffff; --ink: #010101; --soft: #696969; --gap: clamp(10px, 1.25vw, 20px); --side: clamp(16px, 3.4vw, 56px); --out: cubic-bezier(.23,1,.32,1); }
+:root { --page: #ffffff; --wlkr-surface-page: #ffffff; --ink: #010101; --soft: #696969; --gap: clamp(10px, 1.25vw, 20px); --side: clamp(16px, 3.4vw, 56px); --out: cubic-bezier(.23,1,.32,1); }
 * { box-sizing: border-box; }
 html { background: var(--page); }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 14px/1.5 Geist, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
@@ -26,7 +26,7 @@ canvas { display: block; }
 .dusk { position: relative; height: clamp(420px, 78vw, 1120px); margin-top: 0; background: url("/pictures/noctilucent-clouds.jpg") center 60% / cover; }
 .dusk::before { content: ""; position: absolute; inset: -1px 0; background: linear-gradient(#fff 0, rgba(255,255,255,.86) 9%, rgba(255,255,255,.5) 20%, rgba(255,255,255,.14) 34%, transparent 46%, transparent 62%, rgba(1,1,1,.4) 80%, #010101 99%); }
 .dusk h2 { position: absolute; left: var(--side); bottom: 11%; color: #f7f7f7; }
-.night { --page: #010101; --ink: #f7f7f7; --soft: #a0a0a0; background: var(--page); color: var(--ink); }
+.night { --page: #010101; --wlkr-surface-page: #010101; --ink: #f7f7f7; --soft: #a0a0a0; background: var(--page); color: var(--ink); }
 wlkr-footer { --wlkr-content-secondary: var(--soft); }
 @media (hover: hover) and (pointer: fine) { .p:hover span { opacity: 1; } }
 @media (hover: none) { .p span { opacity: 1; padding-bottom: 9px; } }
@@ -41,11 +41,11 @@ wlkr-footer { --wlkr-content-secondary: var(--soft); }
   .fam figure { width: 25%; }
   .dusk h2 { font-size: 30px; }
 }
-@media (prefers-reduced-motion: reduce) { .p span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .p span, .hero h1 img { transition: none; } }
 .hero h1 { position: relative; width: min(1240px, 100%); aspect-ratio: 1240 / 560; }
-.hero h1 img, .hero h1 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero h1 canvas { opacity: 0; transition: opacity 500ms var(--out); }
-.hero h1 canvas.lit { opacity: 1; }
+.hero h1 img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 460ms var(--out); }
+.hero h1 wlkr-glass { --wlkr-fill-secondary: transparent; position: absolute; top: 47%; left: 7%; width: 86%; transform: translateY(-50%); }
+.hero h1:has([data-glass="lit"]) img { opacity: 0; }
 .hero nav { display: flex; gap: 20px; margin-top: 18px; color: var(--soft); }
 nav a, .credits a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .fam img, .w { display: block; width: 100%; height: auto; }

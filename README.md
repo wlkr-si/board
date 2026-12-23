@@ -10,7 +10,7 @@ Point an agent at it with: `Read https://board.wlkr.si/guide.md before you desig
 - `src/guide.md`: the guide agents read. `src/llms.txt`: the short index.
 - `build.mjs`: writes the page, guide, credits and public `board.json` into `public/`. It stops if a file is missing, a picture has no credit, or the page loads anything from another site. The order of the wall is here too.
 - `src/index.mjs`: the Worker. It sends the guide instead of the page when a visitor asks for Markdown.
-- `public/kit/`: the tools for glass, sunlight, one line and light on its own. Cloud lives in [Kumo](https://github.com/wlkr-si/kumo/tree/main/site).
+- `public/kit/`: the tools for glass, sunlight, one line and light on its own. `cut-glass.js` is a copy of [wlkr/ui's](https://ui.wlkr.si/cut-glass.js): replace it from there and never edit it. The pictures in `public/glass/` are drawn with `pnpm glass` in wlkr/ui. Cloud lives in [Kumo](https://github.com/wlkr-si/kumo/tree/main/site).
 - `public/ways/`: a picture of each way to let the light in without glass, by day and night. Take them again from the kit after changing it.
 
 ## Add to it
