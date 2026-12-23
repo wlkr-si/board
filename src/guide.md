@@ -57,13 +57,15 @@ Motion follows the light. It answers the pointer or the scroll, then rests and s
 
 ## A new product
 
-Two products from here should look related and never look the same. What they share is the bare interface, the light, and the care. What is theirs is one object and a voice.
+Two products from here should look related and never look the same. What they share is the bare interface, the light, and the care. What is theirs is a mark and a voice.
 
 1. **Name it** with one short, happy word that is easy to say.
-2. **Find its object.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw.
-3. **Cut it in glass** with the kit, by day and night. Check it still reads at 32 pixels.
-4. **Build the product in wlkr/ui** and let the object appear once, large. A landing page needs the name, one line, one thing to press and the object. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
+2. **Give it its own mark.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw. Check it still reads at 32 pixels.
+3. **Choose glass only when it suits the product.** It is part of the feel, never a requirement, and it gets repetitive on everything. [Dapple](https://dapple.wlkr.si) has a glass icon because it is about light in glass. [Body](https://github.com/wlkr-si/body) has a plain one, and it is just as much ours. If you choose glass, cut it with the kit, by day and night.
+4. **Build the product in wlkr/ui.** A landing page needs the name, one line and one thing to press. If there is a glass object, show it there once, large. Inside an app, give the space to the content and leave the icon out. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
 5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product and always below the fold: the page fills the first screen and people scroll to reach the footer. Never write "Part of WLKR.SI".
+
+These have a glass object:
 
 | Product | What it does | Its object |
 | --- | --- | --- |
@@ -96,6 +98,7 @@ Shane has seen these and turned them down. The reasons travel further than the e
 | Fantasy lettering with a long tail | A costume. Aim for the calm of Rivendell, not its signage. |
 | Plain Geist as the logo, with one glass dot | Basic. The name has to look made by hand. |
 | Looping script | Reads as perfume or jewellery. |
+| A glass icon for every product | Repetitive. Use glass when it says something about the product. |
 | A homepage listing every project | Showing off. One line, one glass name, a footer. |
 
 ## Before you show it
@@ -110,7 +113,7 @@ Shane has seen these and turned them down. The reasons travel further than the e
 
 ## Add to the board
 
-This board grows with the work. When you find a picture that belongs, finish a new product's object, or learn something the next agent should know, show Shane what you would add and why. Add it to [the repository](https://github.com/wlkr-si/board) once Shane says yes; its README has the steps.
+This board grows with the work. When you find a picture that belongs, finish a new product's mark, or learn something the next agent should know, show Shane what you would add and why. Add it to [the repository](https://github.com/wlkr-si/board) once Shane says yes; its README has the steps.
 
 ## Using the pictures
 
