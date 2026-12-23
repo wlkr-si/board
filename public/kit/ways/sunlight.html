@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<title>Sunlight in a room</title>
+<style>
+  body { margin: 0; display: grid; grid-template-rows: 1fr 1fr; height: 200svh; background: #fff; }
+  figure { margin: 0; min-height: 0; }
+  figure + figure { background: #010101; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<figure><canvas role="img" aria-label="A white room with sunlight on the desk, splitting into colour at its edges"></canvas></figure>
+<figure><canvas data-night role="img" aria-label="The same room by moonlight"></canvas></figure>
+<script type="module">
+const camera = { eye: [1.9, 1.45, 6.6], aim: [-0.35, 1.25, -0.9], across: 0.5599, down: 0.3 }
+const pane = { x: -2.375, y: [0.78, 2.17], z: [-0.58, 1.14] }
+const path = [[1.55, -0.3, -2.05], [2.35, -0.86, -1.62], [2.45, -1.75, -0.55]]
+const middle = [-0.3, 0.8, -1]
+const floor = [0, 0, -0.75]
+const start = 0.3
+
+const boxes = await (await fetch('room.json')).json()
+const maps = await Promise.all([0, 1, 2].map((i) => new Promise((done) => { const image = new Image(); image.onload = () => done(image); image.src = `map-${i}.webp` })))
+const still = matchMedia('(prefers-reduced-motion: reduce)')
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0)
+const unit = (a) => { const length = Math.hypot(...a); return a.map((v) => v / length) }
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+const back = unit(camera.eye.map((v, i) => v - camera.aim[i]))
+const right = unit(cross([0, 1, 0], back))
+const up = cross(back, right)
+const plane = (p) => { const q = p.map((v, i) => v - camera.eye[i]); const z = -dot(q, back); return [dot(q, right) / z, dot(q, up) / z] }
+const sunAt = (t) => unit(path[0].map((a, i) => a * (1 - t) ** 2 + (path[1][i] * 2 - (a + path[2][i]) * 0.5) * 2 * t * (1 - t) + path[2][i] * t * t))
+
+const quad = 'out vec2 q; void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; gl_Position = vec4(q * 2. - 1., 0, 1); }'
+const trace = `
+in vec2 q;
+layout(location = 0) out vec4 o;
+layout(location = 1) out vec4 o2;
+uniform vec4 view;
+uniform vec3 eye, right, up, back, sun, lo[${boxes.length}], hi[${boxes.length}];
+uniform vec2 px;
+uniform float t, seed, mode;
+uniform sampler2D m0, m1, m2, kept;
+float reach(vec3 p, vec3 d, out int id) {
+  vec3 k = 1. / d; float best = 1e9; id = -1;
+  for (int i = 0; i < ${boxes.length}; i++) {
+    vec3 a = (lo[i] - p) * k, b = (hi[i] - p) * k, n = min(a, b), f = max(a, b);
+    float near = max(max(n.x, n.y), n.z), far = min(min(f.x, f.y), f.z);
+    if (near < far && near > 1e-4 && near < best) { best = near; id = i; }
+  }
+  return best;
+}
+bool window(vec3 p, vec3 d) {
+  if (d.x >= 0. || p.x < ${(pane.x + 0.035).toFixed(4)}) return false;
+  vec2 s = p.yz + d.yz * ((${pane.x.toFixed(4)} - p.x) / d.x);
+  return s.x > ${pane.y[0].toFixed(3)} && s.x < ${pane.y[1].toFixed(3)} && s.y > ${pane.z[0].toFixed(3)} && s.y < ${pane.z[1].toFixed(3)};
+}
+vec3 hue(float w) { float h = w * 5.; return clamp(vec3(abs(h - 3.) - 1., 2. - abs(h - 2.), 2. - abs(h - 4.)), 0., 1.) * vec3(2.5, 1.6667, 2.); }
+vec3 bend(vec3 l, float w, vec2 j) { vec3 s = normalize(cross(l, vec3(0, 1, 0))), u = cross(s, l); return normalize(l + s * ((w - .5) * .078 + j.x) + u * ((w - .5) * .030 + j.y)); }
+vec3 face(float c) { return c < .5 ? vec3(1, 0, 0) : c < 1.5 ? vec3(-1, 0, 0) : c < 2.5 ? vec3(0, 1, 0) : c < 3.5 ? vec3(0, -1, 0) : c < 4.5 ? vec3(0, 0, 1) : vec3(0, 0, -1); }
+float noise(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+void main() {
+  vec3 soft = vec3(0), hard = vec3(0);
+  for (int s = 0; s < 4; s++) {
+    float k = mod(seed * 4. + float(s), 1024.);
+    vec3 r = vec3(noise(gl_FragCoord.xy + 5.588238 * k), noise(gl_FragCoord.yx + vec2(47, 17) + 7.316 * k), noise(gl_FragCoord.xy + vec2(113, 59) + 3.7141 * seed));
+    vec2 at = view.xy + (mode == 0. ? q + (r.xy - .5) * px : q) * view.zw;
+    vec3 p, n;
+    if (mode > 0.) { vec4 g = texelFetch(kept, ivec2(gl_FragCoord.xy), 0); p = g.xyz; n = face(g.w); }
+    else {
+      vec3 d = normalize(right * at.x + up * at.y - back);
+      int id; float z = reach(eye, d, id);
+      if (id < 0) continue;
+      p = eye + d * z;
+      vec3 a = abs(p - lo[id]), b = abs(p - hi[id]);
+      float m = min(min(min(a.x, a.y), a.z), min(min(b.x, b.y), b.z));
+      float code = m == a.x ? 1. : m == a.y ? 3. : m == a.z ? 5. : m == b.x ? 0. : m == b.y ? 2. : 4.;
+      n = face(code);
+      if (mode < 0.) { o = vec4(p, code); o2 = vec4(0); return; }
+    }
+    vec2 c = clamp(vec2(at.x / ${camera.across.toFixed(4)}, -at.y / ${camera.down.toFixed(4)}) * .5 + .5, .002, .998);
+    vec3 x = texture(m0, c).rgb, y = texture(m1, c).rgb, w = texture(m2, c).rgb;
+    x *= x; y *= y; w *= w;
+    float B[8] = float[8](x.g, x.b, y.r, y.g, y.b, w.r, w.g, w.b);
+    float f = clamp(t, 0., .9999) * 7.; int i = int(f);
+    soft += vec3(x.r / .55, mix(B[i], B[i + 1], fract(f)) / 2.2, 0);
+    float l = fract(r.z + float(s) * .25 + k * .0618034), an = 6.2831853 * r.x;
+    vec3 d = bend(-sun, l, .0065 * sqrt(r.y) * vec2(cos(an), sin(an)));
+    float facing = dot(n, d); int id2;
+    p += n * 1e-3;
+    if (facing > 0. && window(p, d) && reach(p, d, id2) > 1e8) hard += hue(l) * facing;
+  }
+  o = vec4(soft / 4., 1); o2 = vec4(hard / 4., 1);
+}`
+const show = `
+in vec2 q; out vec4 o;
+uniform sampler2D soft, hard; uniform float night;
+void main() {
+  vec3 l = texture(soft, q).rgb, s = texture(hard, q).rgb, c, paper;
+  if (night > .5) {
+    c = pow(1. - exp(-(vec3(.70, .82, 1.) * (l.r * .0035 + l.g * .42) + s * vec3(.80, .90, 1.05) * .62) * 1.9), vec3(1. / 2.2));
+    paper = vec3(.004);
+  } else {
+    float a = mix(pow(1. - exp(-(l.r * 1.32 + l.g * 1.1)), 1. / 2.2), 1., .26);
+    vec3 k = clamp(s * 1.05, 0., 1.); float most = max(max(k.r, k.g), k.b);
+    c = mix(a * vec3(.978, .988, 1.), vec3(1), k) - (vec3(most) - k) * .30;
+    paper = vec3(1);
+  }
+  vec2 e = abs(q - .5) * 2.;
+  float m = (1. - smoothstep(.5, 1., e.x)) * (1. - smoothstep(.45, 1., e.y)) * (1. - smoothstep(.30, 1.36, dot(e * vec2(.86, .8), e * vec2(.86, .8))));
+  o = vec4(mix(paper, c, m) + (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255., 1);
+}`
+
+const sunlight = (canvas) => {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false })
+  if (!gl || !gl.getExtension('EXT_color_buffer_float')) return
+  const program = (fragment) => {
+    const p = gl.createProgram()
+    for (const [type, source] of [[gl.VERTEX_SHADER, quad], [gl.FRAGMENT_SHADER, fragment]]) { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float; precision highp int;' + source); gl.compileShader(s); gl.attachShader(p, s) }
+    gl.linkProgram(p)
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p))
+    return [p, (name) => gl.getUniformLocation(p, name)]
+  }
+  const [tp, tu] = program(trace), [sp, su] = program(show)
+  const texture = (slot, filter) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t }
+  maps.forEach((image, i) => { texture(i, gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, image) })
+  const sums = [texture(3, gl.NEAREST), texture(4, gl.NEAREST)], kept = texture(5, gl.NEAREST), sum = gl.createFramebuffer(), keep = gl.createFramebuffer()
+  const night = 'night' in canvas.dataset ? 1 : 0
+  let view, t = still.matches ? start : -0.35, goal = start, n = 0, seed = 0, frame = 0, ready = false
+  const lay = () => {
+    const scale = Math.min(devicePixelRatio || 1, 1.75), W = canvas.clientWidth, H = canvas.clientHeight
+    canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale)
+    const unitsToPixels = Math.max(H * 1.9, W / (camera.across * 1.93))
+    view = [plane(middle)[0] - W / 2 / unitsToPixels, plane(floor)[1] - (H * 0.14) / unitsToPixels, W / unitsToPixels, H / unitsToPixels]
+    sums.forEach((x, i) => { gl.activeTexture(gl.TEXTURE3 + i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, canvas.width, canvas.height, 0, gl.RGBA, gl.HALF_FLOAT, null); gl.bindFramebuffer(gl.FRAMEBUFFER, sum); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, x, 0) })
+    gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1])
+    gl.activeTexture(gl.TEXTURE5); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, canvas.width, canvas.height, 0, gl.RGBA, gl.FLOAT, null)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, keep); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, kept, 0)
+    n = 0; ready = false
+  }
+  const draw = () => {
+    frame = 0
+    const gap = goal - t
+    t = Math.abs(gap) < 0.0006 ? goal : t + gap * 0.075
+    const moving = t !== goal
+    n = moving ? Math.min(n + 1, 5) : n + 1; seed++
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(tp)
+    gl.uniform3fv(tu('lo'), boxes.flatMap((b) => b.slice(0, 3))); gl.uniform3fv(tu('hi'), boxes.flatMap((b) => b.slice(3)))
+    gl.uniform4fv(tu('view'), view); gl.uniform3fv(tu('eye'), camera.eye); gl.uniform3fv(tu('right'), right); gl.uniform3fv(tu('up'), up); gl.uniform3fv(tu('back'), back); gl.uniform3fv(tu('sun'), sunAt(t))
+    gl.uniform2f(tu('px'), 1 / canvas.width, 1 / canvas.height); gl.uniform1f(tu('t'), Math.max(0, t)); gl.uniform1f(tu('seed'), seed % 997); ['m0', 'm1', 'm2'].forEach((name, i) => gl.uniform1i(tu(name), i))
+    if (!ready) { gl.uniform1i(tu('kept'), 0); gl.uniform1f(tu('mode'), -1); gl.bindFramebuffer(gl.FRAMEBUFFER, keep); gl.disable(gl.BLEND); gl.drawArrays(gl.TRIANGLES, 0, 3); ready = true }
+    gl.uniform1i(tu('kept'), 5); gl.uniform1f(tu('mode'), moving || n % 4 ? 1 : 0)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, sum); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 1 / n); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(sp); gl.uniform1i(su('soft'), 3); gl.uniform1i(su('hard'), 4); gl.uniform1f(su('night'), night); gl.drawArrays(gl.TRIANGLES, 0, 3)
+    canvas.dataset.rest = moving || n < 56 ? 'no' : 'yes'
+    if (moving || n < 56) go()
+  }
+  const go = () => { frame ||= requestAnimationFrame(draw) }
+  canvas.addEventListener('pointermove', ({ pointerType, offsetX }) => { if (pointerType === 'mouse' && !still.matches) { goal = clamp(offsetX / canvas.clientWidth, 0.02, 0.98); go() } })
+  addEventListener('resize', () => { lay(); go() })
+  lay(); go()
+}
+document.querySelectorAll('canvas').forEach(sunlight)
+</script>
+</body>
+</html>

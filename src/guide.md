@@ -18,7 +18,7 @@ It is a feeling, not a rule book. The pictures carry more than the words, so loo
 1. **Look at three pictures.** [Our own work]({{site}}/sheets/ours.jpg), [references by day]({{site}}/sheets/day.jpg) and [references by night]({{site}}/sheets/night.jpg). You are ready when you can say in one sentence what they share.
 2. **Read** The idea and Interface below, then the sections your job touches.
 3. **Build the interface from wlkr/ui**, as it is.
-4. **Choose one place where the light gets in.** One per page or picture. Everything around it stays bare.
+4. **Choose one place where the light gets in**, and one of the four ways to let it in. One per page or picture. Everything around it stays bare.
 5. **Check it** against the questions at the end, using real screenshots in light, dark and phone.
 
 If you cannot open images, [board.json]({{site}}/board.json) describes every picture in words.
@@ -35,7 +35,7 @@ The interface is bare, white and quiet. The wonder comes from light doing someth
 
 Everything a person reads, presses or types into comes from [wlkr/ui](https://ui.wlkr.si). Agents should read [its guide](https://ui.wlkr.si/llms.txt) for setup and components.
 
-- Use its components, type, corners and spacing unchanged. The look lives around the interface, in glass, light and composition.
+- Use its components, type, corners and spacing unchanged. The look lives around the interface, in light and composition.
 - The page is `#ffffff` with `#010101` text by day, and `#010101` with `#f7f7f7` text by night. Type is Geist. The one accent is `#33f282`.
 - Space does the grouping. wlkr/ui draws no outlines and no shadows, so a layout that needs a box usually needs more room.
 - If a part is missing, make it plain, in the same tokens, and tell Shane so it can join wlkr/ui.
@@ -47,20 +47,45 @@ See it on real pages: [wlkr/ui by day]({{site}}/screens/wlkr-ui-light.jpg) and [
 
 Light mode is the core. Design it first, then turn the lights off: same layout, same objects, same words. By day, light tints white and glass has a soft shadow. By night, the shadow goes and the light glows. Both have to be finished before the work is.
 
-## Light and glass
+## Ways to let the light in
 
-There are two materials. Use one at a time.
+Every page has one place where white light splits into colour. That is what makes it Prism, and glass is only one way to do it. Shane approved the other three on 23 December 2026. Choose the one that comes out of the product, use it once, and keep everything around it bare.
 
-**Glass** is for a thing: a name, a symbol, a product's object. It is clear, cut with a bevel, lit from the upper left, and throws a small rainbow to the lower right. Rainbows come from flat facets, so cut shapes the way the letters in the name are cut: pointed ends and two sides meeting in a ridge. Round rods only turn grey. In the kit, a `bevel` wider than half the shape gives the ridge.
+| Way | What it is | Choose it when |
+| --- | --- | --- |
+| **Glass** | One clear object that bends what is behind it. [Day]({{site}}/glass/bach-bench-day.jpg), [night]({{site}}/glass/bach-bench-night.jpg), [live](https://bach.wlkr.si) | The product is about glass or light, or one object says it all. |
+{{ways}}
+
+If none of them fits, find a fifth: real light, doing something true to the product. Show Shane before it ships.
+
+### Glass
+
+For a thing: a name, a symbol, a product's object. It is clear, cut with a bevel, lit from the upper left, and throws a small rainbow to the lower right. Rainbows come from flat facets, so cut shapes the way the letters in the name are cut: pointed ends and two sides meeting in a ridge. Round rods only turn grey. In the kit, a `bevel` wider than half the shape gives the ridge.
 
 An object can do what its product does. On the Bach Bench home page, [glass bars]({{site}}/glass/bach-bench-day.jpg) rise and fall with the notes that are playing.
 
-**Light** is for atmosphere: a banner, a cover, a background with nothing on top. It has no object in it and no text over it. Ribbon, River and Veil are ready to use, in light and dark, at 3000 × 1000.
+[kit/example.html]({{site}}/kit/example.html) cuts any SVG path into glass, by day and night. Save it with [kit/light.js]({{site}}/kit/light.js) in the same folder, then change `path`, and `box` to fit around it with room for the rainbow. Draw overlapping parts in the same direction, or they cut holes in each other. It needs WebGL 2, so save each finished canvas with `toBlob` and show that still underneath, or in place of it.
 
-Make them with the kit, so they match:
+### Sunlight
 
-- [kit/example.html]({{site}}/kit/example.html) cuts any SVG path into glass, by day and night. Save it with [kit/light.js]({{site}}/kit/light.js) in the same folder, then change `path`, and `box` to fit around it with room for the rainbow. Draw overlapping parts in the same direction, or they cut holes in each other. It needs WebGL 2, so save each finished canvas with `toBlob` and show that still underneath, or in place of it.
-- [kit/refraction.mjs]({{site}}/kit/refraction.mjs) draws light pieces with Node and `sharp`. [Its settings]({{site}}/kit/refraction-pieces.json) for the six pieces are the place to start; change `seed` for a new one.
+[kit/ways/sunlight.html]({{site}}/kit/ways/sunlight.html) lights a small office, by day and night. Nothing in it has a colour of its own. To light your own scene, save it with [room.json]({{site}}/kit/ways/room.json), [room.h]({{site}}/kit/ways/room.h), [light.cpp]({{site}}/kit/ways/light.cpp) and the three maps beside it ([0]({{site}}/kit/ways/map-0.webp), [1]({{site}}/kit/ways/map-1.webp), [2]({{site}}/kit/ways/map-2.webp)), then:
+
+1. Build the scene from boxes in `room.h`, in metres, with one window. Keep the window's place the same in `light.cpp` and in `pane`.
+2. Compile with `c++ -std=c++17 -O3 -ffast-math light.cpp -o light`. Add `-fopenmp` where the compiler has it, or this is slow.
+3. Run `./light boxes > room.json`, then `./light maps 2400 1286 420 1.9 1.45 6.6 -0.35 1.25 -0.9 33.4 0 0 map`. The numbers are the size, the samples, where the camera is, where it looks and how wide it sees. Turn the three `.ppm` files into `.webp`.
+4. Put the same camera in the page. `down` is the tangent of half the angle, and `across` is that times the width over the height.
+
+### Cloud
+
+[Kumo](https://kumo.wlkr.si) is the worked example, and [its code](https://github.com/wlkr-si/kumo/blob/main/site/cloud.ts) is open. Its points are the product's own scan, so use real material here too. Show a still picture first, because points take a moment to load, and send phones fewer of them.
+
+### One line
+
+[kit/ways/line.html]({{site}}/kit/ways/line.html) is one file with nothing else to load. `walk` is the stroke, corner by corner, and `lit` lists the parts light can fall from. Write level parts from left to right and upright parts from bottom to top. Click it to move the light. Let the line do a job, such as measuring, joining or pointing.
+
+### Light on its own
+
+For atmosphere: a banner, a cover, a background with nothing on top. It has no object in it and no text over it. Ribbon, River and Veil are ready to use, in light and dark, at 3000 × 1000. [kit/refraction.mjs]({{site}}/kit/refraction.mjs) draws light pieces with Node and `sharp`. [Its settings]({{site}}/kit/refraction-pieces.json) for the six pieces are the place to start; change `seed` for a new one.
 
 Motion follows the light. It answers the pointer or the scroll, then rests and stops drawing. With reduced motion, show the finished still.
 
@@ -71,7 +96,7 @@ Two products from here should look related and never look the same. What they sh
 1. **Name it** with one short, happy word that is easy to say.
 2. **Give it its own mark.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw. Check it still reads at 32 pixels.
 3. **Make a nice icon in whatever material suits the product.** Start without glass. Every icon was coming out as glass, and Shane stopped it. [Body](https://github.com/wlkr-si/body) has a [normal Mac icon]({{site}}/icons/body-day.jpg), a head over three bars, and it is just as much Prism. [Dapple](https://dapple.wlkr.si) has a glass one because it is about light in glass. If the product gives you that kind of reason, cut the glass with the kit, by day and night.
-4. **Build the product in wlkr/ui.** A landing page needs the name, one line and one thing to press. If there is a glass object, show it there once, large. Inside an app, give the space to the content and leave the icon out. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
+4. **Build the product in wlkr/ui.** A landing page needs the name, one line and one thing to press. Let the light in one way, once, large. Inside an app, give the space to the content and leave the icon out. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
 5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product and always below the fold: the page fills the first screen and people scroll to reach the footer. Never write "Part of WLKR.SI".
 
 These are the icons our products ship with. Each has its own colours and its own idea. Only Dapple's is glass, because glass and light are what Dapple is about.
@@ -108,6 +133,7 @@ Shane has seen these and turned them down. The reasons travel further than the e
 | Plain Geist as the logo, with one glass dot | Basic. The name has to look made by hand. |
 | Looping script | Reads as perfume or jewellery. |
 | A glass icon for every product | Repetitive. Use glass when it says something about the product. |
+| A glass object on every page | One effect is not a style. There are four ways to let the light in. |
 | A homepage listing every project | Showing off. One line, one glass name, a footer. |
 
 ## Before you show it
@@ -127,7 +153,7 @@ Prism grows with the work, and every project is a chance to improve it. When you
 
 ## Using the pictures
 
-What WLKR.SI made is free to use in WLKR.SI work: everything under `glass`, `icons`, `light`, `brand`, `screens` and `kit`. The references belong to other people. Learn from them and make something new; do not put them in a product. [Credits and licences]({{site}}/credits).
+What WLKR.SI made is free to use in WLKR.SI work: everything under `glass`, `ways`, `icons`, `light`, `brand`, `screens` and `kit`. The references belong to other people. Learn from them and make something new; do not put them in a product. [Credits and licences]({{site}}/credits).
 
 These are the references, grouped by idea.
 

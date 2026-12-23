@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<title>One line</title>
+<style>
+  body { margin: 0; display: grid; grid-template-rows: 1fr 1fr; height: 200svh; background: #fff; color: #010101; }
+  figure { position: relative; margin: 0; min-height: 0; overflow: hidden; cursor: pointer; }
+  figure + figure { background: #010101; color: #f7f7f7; }
+  canvas, svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+</style>
+</head>
+<body>
+<figure><canvas></canvas><svg role="img" aria-label="A window, a desk with a screen and a shelf, drawn in one unbroken line"><path/></svg></figure>
+<figure data-night><canvas></canvas><svg role="img" aria-label="The same line by night"><path/></svg></figure>
+<script>
+const walk = [[-20, 0], [0.5, 0], [0.5, 0.78], [2.38, 0.78], [2.38, 2.17], [0.66, 2.17], [0.66, 0.94], [2.54, 0.94], [2.54, 0], [4.35, 0], [4.35, 0.75], [5.18, 0.75], [5.18, 1.02], [4.55, 1.02], [4.55, 1.66], [5.88, 1.66], [5.88, 1.02], [5.26, 1.02], [5.26, 0.75], [6.28, 0.75], [6.28, 0], [6.83, 0], [6.83, 2.29], [8.05, 2.29], [8.05, 1.81], [6.95, 1.81], [6.95, 1.35], [8.05, 1.35], [8.05, 0.89], [6.95, 0.89], [6.95, 0.43], [8.05, 0.43], [8.05, 0], [30, 0]]
+const lit = [[[4.35, 0.75], [6.28, 0.75]], [[6.83, 0], [6.83, 2.29]], [[0.66, 0.78], [2.38, 0.78]], [[4.35, 0], [4.35, 0.75]]]
+const width = 8.5
+const height = 2.29
+const corner = 0.055
+
+const still = matchMedia('(prefers-reduced-motion: reduce)')
+const mix = (a, b, t) => a + (b - a) * t
+const round = (points, r) => points.map((p, i) => {
+  const a = points[i - 1], b = points[i + 1]
+  if (!a) return `M${p}`
+  if (!b) return `L${p}`
+  const one = Math.hypot(p[0] - a[0], p[1] - a[1]), two = Math.hypot(b[0] - p[0], b[1] - p[1]), k = Math.min(r, one / 2, two / 2)
+  return `L${[mix(p[0], a[0], k / one), mix(p[1], a[1], k / one)]}Q${p} ${[mix(p[0], b[0], k / two), mix(p[1], b[1], k / two)]}`
+}).join('')
+
+const oneLine = (figure) => {
+  const canvas = figure.querySelector('canvas'), path = figure.querySelector('path'), night = 'night' in figure.dataset
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false })
+  const program = gl && gl.createProgram()
+  if (gl) {
+    for (const [type, source] of [[gl.VERTEX_SHADER, 'out vec2 q; void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; gl_Position = vec4(q * 2. - 1., 0, 1); }'], [gl.FRAGMENT_SHADER, `
+in vec2 q; out vec4 o; uniform vec2 size; uniform vec4 seg; uniform float night, scale, tilt;
+vec3 hue(float w) { float h = w * 5.; return clamp(vec3(abs(h - 3.) - 1., 2. - abs(h - 2.), 2. - abs(h - 4.)), 0., 1.) * vec3(2.5, 1.6667, 2.); }
+void main() {
+  vec2 p = vec2(q.x, 1. - q.y) * size, a = seg.xy, b = seg.zw, e = normalize(b - a), n = vec2(-e.y, e.x);
+  float L = length(b - a), d = dot(p - a, n), x = dot(p - a, e), far = scale * 1.35;
+  vec3 beam = vec3(0);
+  for (int i = 0; i < 24; i++) { float w = (float(i) + .5) / 24., soft = 2. + d * .035, s = x - d * tilt * (1. + (w - .5) * .5); beam += hue(w) / 24. * smoothstep(-soft, soft, s) * smoothstep(-soft, soft, L - s); }
+  float on = smoothstep(-.6, .6, d), fall = pow(1. - smoothstep(0., 1., max(d, 0.) / (scale * 1.25)), 1.35);
+  beam *= on * fall;
+  vec2 m = (a + b) * .5 + (n + e * tilt) * far * .30, g = vec2(dot(p - m, e) / (L * .5 + far * .72), dot(p - m, n) / (far * .86));
+  float haze = exp(-dot(g, g) * 2.3); vec3 c;
+  if (night > .5) c = pow(1. - exp(-beam * vec3(.86, .93, 1.05) * .95), vec3(1. / 2.2)) * .92 + .0039;
+  else {
+    vec3 lit = min(beam / max(fall, .004), vec3(1.3)); float k = fall * on, least = min(min(lit.r, lit.g), lit.b);
+    c = vec3(1) - .125 * haze * vec3(1.12, 1., .86) * (1. - least * k);
+    vec3 tint = lit - least; c -= (vec3(max(max(tint.r, tint.g), tint.b)) - tint) * .60 * k * (.35 + .65 * haze);
+  }
+  o = vec4(c + (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255., 1);
+}`]]) { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;' + source); gl.compileShader(s); gl.attachShader(program, s) }
+    gl.linkProgram(program)
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program))
+  }
+  let scale, left, base, now = 0, at, from, to, began, frame = 0
+  const place = ([x, y]) => [left + x * scale, base - y * scale]
+  const target = (i) => { const [a, b] = lit[i]; return [...place(a), ...place(b), a[0] === b[0] ? -0.42 : 0.42] }
+  const lay = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = figure.clientWidth, H = figure.clientHeight
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
+    scale = Math.min((W * 0.88) / width, (H * 0.6) / height); left = (W - width * scale) / 2; base = H * 0.76
+    path.setAttribute('d', round(walk.map(place), corner * scale)); at = target(now); from = undefined
+  }
+  const draw = (time) => {
+    frame = 0
+    if (from) { began ??= time; const k = Math.min(1, (time - began) / 620), ease = k < 0.5 ? 8 * k ** 4 : 1 - (2 - 2 * k) ** 4 / 2; at = from.map((v, i) => mix(v, to[i], ease)); if (k === 1) from = undefined }
+    if (gl) { const u = (name) => gl.getUniformLocation(program, name); gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(program); gl.uniform2f(u('size'), figure.clientWidth, figure.clientHeight); gl.uniform4fv(u('seg'), at.slice(0, 4)); gl.uniform1f(u('tilt'), at[4]); gl.uniform1f(u('night'), night ? 1 : 0); gl.uniform1f(u('scale'), scale); gl.drawArrays(gl.TRIANGLES, 0, 3) }
+    if (from) go()
+  }
+  const go = () => { frame ||= requestAnimationFrame(draw) }
+  figure.addEventListener('click', () => { now = (now + 1) % lit.length; if (still.matches) lay(); else { from = at; to = target(now); began = undefined } go() })
+  addEventListener('resize', () => { lay(); go() })
+  lay(); go()
+  if (!still.matches) { const length = path.getTotalLength(); path.animate([{ strokeDasharray: length, strokeDashoffset: length }, { strokeDasharray: length, strokeDashoffset: 0 }], { duration: 1900, easing: 'cubic-bezier(.77, 0, .175, 1)' }) }
+}
+document.querySelectorAll('figure').forEach(oneLine)
+</script>
+</body>
+</html>
