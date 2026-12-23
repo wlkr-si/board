@@ -55,6 +55,7 @@ const family = (theme) =>
 const word = (theme) =>
   `<img src="/glass/name-${theme}.jpg" alt="" width="2480" height="1120"><canvas data-name${theme === 'night' ? ' data-night' : ''} aria-hidden="true"></canvas>`
 const inline = (svg, attributes) => svg.replace(/^<svg /, `<svg ${attributes} `).replace(/ (width|height|role|aria-label)="[^"]*"/g, (match, key) => (attributes.includes(key + '=') && attributes.includes(match.trim()) ? match : '')).replace(/<title>.*?<\/title>/, '')
+const footer = '<wlkr-footer github="https://github.com/wlkr-si/board"></wlkr-footer>'
 const head = (title, description) => `<!doctype html>
 <html lang="en">
 <head>
@@ -69,6 +70,7 @@ const head = (title, description) => `<!doctype html>
 <link rel="alternate" type="text/markdown" href="/guide.md" title="Guide for agents">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <title>${title}</title>
+<script type="module" src="/site-footer.js"></script>
 <style>
 ${css}</style>
 </head>
@@ -93,7 +95,7 @@ ${family('day')}
 ${night}
 ${family('night')}
 <div class="hero" style="min-height:0"><h1 aria-hidden="true">${word('night')}</h1></div>
-<footer class="end"><p><a href="/guide.md">Guide for agents</a><a href="/board.json">board.json</a><a href="/credits">Credits</a><a href="https://ui.wlkr.si">wlkr/ui</a><a href="https://wlkr.si">wlkr.si</a></p></footer>
+${footer}
 </section>
 <script src="/kit/light.js" defer></script>
 <script src="/kit/letters.js" defer></script>
@@ -116,6 +118,7 @@ ${board.ideas.map(({ id, title }) => `<h2>${title}</h2><ul>${board.pictures.filt
 <h2>Made by WLKR.SI</h2>
 <p>The glass, the light pieces, the name and the symbol. Geist is by Vercel, under the <a href="/fonts/LICENSE.txt">SIL Open Font License</a>.</p>
 </main>
+${footer}
 </body>
 </html>
 `)

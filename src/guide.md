@@ -63,13 +63,13 @@ Two products from here should look related and never look the same. What they sh
 2. **Find its object.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw.
 3. **Cut it in glass** with the kit, by day and night. Check it still reads at 32 pixels.
 4. **Build the product in wlkr/ui** and let the object appear once, large. A landing page needs the name, one line, one thing to press and the object. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
-5. **Add the badge**: "Part of WLKR.SI", linked to https://wlkr.si. The file has 11 pixels of clear space on each side, so pull it left by that much to line it up with text.
+5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product. Never write "Part of WLKR.SI".
 
 | Product | What it does | Its object |
 | --- | --- | --- |
 {{products}}
 
-A product can have a stronger character of its own when it suits the people using it. Moo has a cow and warm paper. Farm Skills is pixel art. They still keep the space, the plain words and the badge.
+A product can have a stronger character of its own when it suits the people using it. Moo has a cow and warm paper. Farm Skills is pixel art. They still keep the space, the plain words and the footer.
 
 ## Name and symbol
 
@@ -77,7 +77,6 @@ The name is WLKR.SI, in capitals with the full stop. In text, type it. As a logo
 
 - Symbol, a W of four slivers: [light]({{site}}/brand/wlkr-si-symbol-light.svg), [dark]({{site}}/brand/wlkr-si-symbol-dark.svg), [takes the text colour]({{site}}/brand/wlkr-si-symbol.svg)
 - Name: [light]({{site}}/brand/wlkr-si-name-light.svg), [dark]({{site}}/brand/wlkr-si-name-dark.svg), [takes the text colour]({{site}}/brand/wlkr-si-name.svg)
-- Badge: [light]({{site}}/brand/part-of-wlkr-si-light.svg), [dark]({{site}}/brand/part-of-wlkr-si-dark.svg), [for a README]({{site}}/brand/badge.svg)
 - Profile picture: [light]({{site}}/brand/avatar-light.png), [dark]({{site}}/brand/avatar-dark.png)
 
 "Light" means for light backgrounds. Keep both at least 20 pixels tall with clear space of a quarter of the height. Small sizes are flat; glass starts at about 200 pixels wide.
