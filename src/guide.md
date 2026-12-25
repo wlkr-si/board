@@ -1,13 +1,16 @@
 # Prism
 
-Prism is the WLKR.SI design system: the taste and the feeling that everything from the studio shares. WLKR Prism is its full name. This guide is for any agent designing, building, writing or drawing something from WLKR.SI: an app, a site, a component, a picture, a post. Shane Walker approved the look on 22 December 2026 and named it the day after.
+**Start at [wlkr.si/brand](https://wlkr.si/brand).** It says what every WLKR.SI project keeps and how a project chooses its look. Come here when the answer is the studio look. A project with its own world follows its own `DESIGN.md` instead.
 
-It is a feeling, not a rule book. The pictures carry more than the words, so look first. Follow the feeling and solve the problem your own way. Where a project has its own guide, or Shane says otherwise, that comes first.
+Prism is the WLKR.SI design system: how the studio look feels. WLKR Prism is its full name. This guide is for any agent designing, building, writing or drawing something in that look: an app, a site, a component, a picture, a post. Shane Walker approved the look on 22 December 2026 and named it the day after.
+
+It is a feeling, not a rule book. The pictures carry more than the words, so look first. Follow the feeling and solve the problem your own way. Where a project has a `DESIGN.md`, or Shane says otherwise, that comes first.
 
 | Name | What it is |
 | --- | --- |
 | [WLKR.SI](https://wlkr.si) | The studio |
-| Prism | The design system: taste and feeling, shown on this board |
+| [Brand](https://wlkr.si/brand) | The front door: what every project keeps, how to choose a look, and the logo |
+| Prism | The design system: how the studio look feels, shown on this board |
 | [wlkr/ui](https://ui.wlkr.si) | The framework: the components, type, colours and spacing that Prism is built with |
 | [Studio standards](https://github.com/wlkr-si/.github/blob/main/docs/STANDARDS.md) | How the studio works, which includes making Prism better with every project |
 
@@ -18,7 +21,7 @@ It is a feeling, not a rule book. The pictures carry more than the words, so loo
 1. **Look at three pictures.** [Our own work]({{site}}/sheets/ours.jpg), [references by day]({{site}}/sheets/day.jpg) and [references by night]({{site}}/sheets/night.jpg). You are ready when you can say in one sentence what they share.
 2. **Read** The idea and Interface below, then the sections your job touches.
 3. **Build the interface from wlkr/ui**, as it is.
-4. **Choose one place where the light gets in**, and one of the four ways to let it in. One per page or picture. Everything around it stays bare.
+4. **Decide whether light belongs.** Use it at most once per page or picture, when it says something true about the product. Choose one of the four ways to let it in, and keep everything around it bare. A plain page is finished without it.
 5. **Check it** against the questions at the end, using real screenshots in light, dark and phone.
 
 If you cannot open images, [board.json]({{site}}/board.json) describes every picture in words.
@@ -49,7 +52,7 @@ Light mode is the core. Design it first, then turn the lights off: same layout, 
 
 ## Ways to let the light in
 
-Every page has one place where white light splits into colour. That is what makes it Prism, and glass is only one way to do it. Shane approved the other three on 23 December 2026. Choose the one that comes out of the product, use it once, and keep everything around it bare.
+Light is a choice. A page has at most one place where white light splits into colour, and only when that says something true about the product. Kumo makes a room out of points, so it opens as a cloud. A settings page needs no light at all. Glass is only one way to do it. Choose the one that comes out of the product, use it once, and keep everything around it bare.
 
 | Way | What it is | Choose it when |
 | --- | --- | --- |
@@ -93,12 +96,12 @@ Motion follows the light. It answers the pointer or the scroll, then rests and s
 
 ## A new product
 
-Two products from here should look related and never look the same. What they share is the bare interface, the light, and the care. What is theirs is a mark and a voice.
+Two products from here should look related and never look the same. What they share is the bare interface and the care. What is theirs is a mark, a voice and one thing to look at.
 
 1. **Name it** with one short, happy word that is easy to say.
 2. **Give it its own mark.** Ask what the word means or what the product gives you, and pick a silhouette a child could draw. Check it still reads at 32 pixels.
 3. **Make a nice icon in whatever material suits the product.** Start without glass. Every icon was coming out as glass, and Shane stopped it. [Body](https://github.com/wlkr-si/body) has a [normal Mac icon]({{site}}/icons/body-day.jpg), a head over three bars, and it is just as much Prism. [Dapple](https://dapple.wlkr.si) has a glass one because it is about light in glass. If the product gives you that kind of reason, cut the glass with the kit, by day and night.
-4. **Build the product in wlkr/ui.** A landing page needs the name, one line and one thing to press. Let the light in one way, once, large. Inside an app, give the space to the content and leave the icon out. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
+4. **Build the product in wlkr/ui.** A landing page needs the name, one line and one thing to press. If light belongs, let it in one way, once, large. Inside an app, give the space to the content and leave the icon out. Set the line large, in Geist 600 with tight tracking, as [wlkr.si](https://wlkr.si) does.
 5. **End every page with the footer** from [wlkr/ui](https://ui.wlkr.si/components/site-footer): the name, the year, GitHub and X. It is the same on every product and always below the fold: the page fills the first screen and people scroll to reach the footer. Never write "Part of WLKR.SI".
 
 These are the icons our products ship with. Each has its own colours and its own idea. Only Dapple's is glass, because glass and light are what Dapple is about.
@@ -107,7 +110,7 @@ These are the icons our products ship with. Each has its own colours and its own
 | --- | --- | --- |
 {{products}}
 
-A product can have a stronger character of its own when it suits the people using it. Moo has a cow and warm paper. Farm Skills is pixel art. They still keep the space, the plain words and the footer.
+A product that would lose something important in the studio look gets its own world. Moo has a cow and warm paper. Farm Skills is pixel art. They keep the five things on [wlkr.si/brand](https://wlkr.si/brand) and write the rest in their own `DESIGN.md`.
 
 ## Name and symbol
 
@@ -115,7 +118,7 @@ The name is WLKR.SI, in capitals with the full stop. In text, type it. As a logo
 
 - Symbol, a W of four slivers: [light]({{site}}/brand/wlkr-si-symbol-light.svg), [dark]({{site}}/brand/wlkr-si-symbol-dark.svg), [takes the text colour]({{site}}/brand/wlkr-si-symbol.svg)
 - Name: [light]({{site}}/brand/wlkr-si-name-light.svg), [dark]({{site}}/brand/wlkr-si-name-dark.svg), [takes the text colour]({{site}}/brand/wlkr-si-name.svg)
-- Profile picture: [light]({{site}}/brand/avatar-light.png), [dark]({{site}}/brand/avatar-dark.png)
+- Profile picture: [the glass W](https://wlkr.si/brand/wlkr-si-picture.png), the same one on every account
 
 "Light" means for light backgrounds. Keep both at least 20 pixels tall with clear space of a quarter of the height. Small sizes are flat; glass starts at about 200 pixels wide.
 
@@ -135,14 +138,14 @@ Shane has seen these and turned them down. The reasons travel further than the e
 | Plain Geist as the logo, with one glass dot | Basic. The name has to look made by hand. |
 | Looping script | Reads as perfume or jewellery. |
 | A glass icon for every product | Repetitive. Use glass when it says something about the product. |
-| A glass object on every page | One effect is not a style. There are four ways to let the light in. |
+| A glass object on every page | One effect is not a style. There are four ways to let the light in, and a page can do without. |
 | A homepage listing every project | Showing off. One line, one glass name, a footer. |
 
 ## Before you show it
 
 - Cover the light. Is what remains clear and good on its own?
 - If there is glass, did the product ask for it, or did the name Prism?
-- Where does the light get in, and is there exactly one such place?
+- If there is light, is it in one place, and does it say something true about the product?
 - Does every bit of colour come from light, or mean something?
 - What could you still take away?
 - Light, dark, phone, keyboard and reduced motion: is each one finished?
