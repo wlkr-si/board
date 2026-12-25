@@ -1,8 +1,8 @@
 # Prism
 
-The WLKR.SI design system: the taste and feeling everything from the studio shares, on one link for people and agents: [board.wlkr.si](https://board.wlkr.si). The components it is built with are [wlkr/ui](https://ui.wlkr.si).
+The WLKR.SI design system: how the studio look feels, on one link for people and agents: [board.wlkr.si](https://board.wlkr.si). What every project keeps, how one chooses its look, and the logo are on [wlkr.si/brand](https://wlkr.si/brand), the front door. The components it is built with are [wlkr/ui](https://ui.wlkr.si).
 
-Point an agent at it with: `Read https://board.wlkr.si/guide.md before you design anything.`
+Point an agent at it with: `Start at https://wlkr.si/brand before you design anything.` It leads here when the studio look fits.
 
 ## What is where
 

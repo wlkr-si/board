@@ -1,6 +1,6 @@
 # Prism
 
-> The WLKR.SI design system: how things from the studio look and feel. Read this before designing or building anything for WLKR.SI.
+> The WLKR.SI design system: how the studio look feels. Start at https://wlkr.si/brand to see what every project keeps and whether this look fits, then read the guide here.
 
 - [Guide]({{site}}/guide.md): start here. The idea, how to use it, how to give a new product its own identity, and what was already tried.
 - [Our own work]({{site}}/sheets/ours.jpg): one picture of the name, the product icons, light and real pages.
