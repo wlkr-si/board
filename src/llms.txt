@@ -7,6 +7,7 @@
 - [References by day]({{site}}/sheets/day.jpg) and [by night]({{site}}/sheets/night.jpg): one picture each.
 - [board.json]({{site}}/board.json): every picture with its address, idea, reason, maker and licence.
 - Ways to let the light in: [glass]({{site}}/kit/example.html), [sunlight]({{site}}/kit/ways/sunlight.html), [cloud](https://kumo.wlkr.si) and [one line]({{site}}/kit/ways/line.html). The guide says how to choose.
+- [Astral]({{site}}/kit/astral.html): light in grains, at five levels. The guide says how to choose one.
 - [Credits]({{site}}/credits): makers and licences.
 - [Repository](https://github.com/wlkr-si/board): the source, and how to add to the board. Ask Shane first.
 - [wlkr/ui](https://ui.wlkr.si/llms.txt): the framework Prism is built with.
