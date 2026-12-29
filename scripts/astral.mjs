@@ -51,7 +51,7 @@ try {
     for (const night of [false, true]) {
       const theme = night ? 'night' : 'day'
       for (const piece of ['trail', 'swoop', 'kite']) await draw({ piece, level: 3, night, width: 3000, height: 1000, out: new URL(`astral/${piece}-${theme}.webp`, root) })
-      await draw({ piece: 'even', level: night ? 1 : 2.4, night, width: 1024, height: 1024, out: new URL(`astral/even-${theme}.png`, root) })
+      await draw({ piece: 'even', level: night ? 1 : 1.6, night, width: 1024, height: 1024, out: new URL(`astral/even-${theme}.png`, root) })
       for (const level of [1, 2, 3, 4, 5]) await draw({ piece: 'kite', level, night, width: 1500, height: 1000, out: new URL(`astral/level-${level}-${theme}.webp`, root) })
     }
   } else await draw({ piece: values.piece, level: values.level, night: values.theme !== 'day', width: Number(values.width), height: Number(values.height), crop: values.crop?.split(',').map(Number), clear: values.clear, svg: values.svg && await readFile(values.svg, 'utf8'), out: new URL(values.out, 'file://' + process.cwd() + '/') })
