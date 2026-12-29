@@ -92,6 +92,26 @@ It draws only while the light moves, and sets its own detail for slower devices.
 
 For atmosphere: a banner, a cover, a background with nothing on top. It has no object in it and no text over it. Ribbon, River and Veil are ready to use, in light and dark, at 3000 × 1000. [kit/refraction.mjs]({{site}}/kit/refraction.mjs) draws light pieces with Node and `sharp`. [Its settings]({{site}}/kit/refraction-pieces.json) for the six pieces are the place to start; change `seed` for a new one.
 
+### Astral
+
+Light in grains, for work that should feel like a night sky. [Live]({{site}}/kit/astral.html), with a slider for the level.
+
+The grain is the light itself. Each grain is one ray that bent through a surface, split into colour and landed. Where many land together they add up to white. At the edges they come apart, blue on one side and red-orange on the other. A noise picture laid over a gradient is a different thing and looks it.
+
+The level is how long the light was left to land:
+
+| Level | What you see | Choose it when |
+| --- | --- | --- |
+{{levels}}
+
+Three pieces are ready to use, in light and dark, at 3000 × 1000:
+
+{{grains}}
+
+For a live one, save [astral.js]({{site}}/kit/astral.js) with your site and write `<wlkr-astral piece="kite" level="3"></wlkr-astral>`. Put an SVG inside it and the light fills that shape instead. Any level from 1 to 5 works, such as 2.5, and changing it adds or removes grains. It takes day or night from the page colour. To draw a still at any size, run `node scripts/astral.mjs` in [the repository](https://github.com/wlkr-si/board).
+
+It counts as the page's one light, so keep everything around it bare and put no text on it. Leave out planets, rings and drawn stars. The sky is the feeling, and the light is the subject.
+
 Motion follows the light. It answers the pointer or the scroll, then rests and stops drawing. With reduced motion, show the finished still.
 
 ## A new product

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-29",
   "ideas": [
     {
       "id": "cast",
@@ -55,6 +55,59 @@
       "why": "Light folded like thin cloth."
     }
   ],
+  "astral": {
+    "is": "Light drawn in grains. Each grain is one ray that bent, split into colour and landed.",
+    "see": "/kit/astral.html",
+    "pieces": [
+      {
+        "slug": "trail",
+        "title": "Trail",
+        "why": "One long line leaving a bright fold."
+      },
+      {
+        "slug": "swoop",
+        "title": "Swoop",
+        "why": "Light dipping and rising again."
+      },
+      {
+        "slug": "kite",
+        "title": "Kite",
+        "why": "Two sheets of light crossing at a point."
+      }
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "title": "Trace",
+        "is": "A few specks, and the shape is only a hint.",
+        "use": "The page should stay almost empty."
+      },
+      {
+        "level": 2,
+        "title": "Dust",
+        "is": "The shape, mostly in the dark.",
+        "use": "The light is company for something else."
+      },
+      {
+        "level": 3,
+        "title": "Haze",
+        "is": "The whole shape, with colour at its edges.",
+        "use": "Start here. Banners, covers and first screens."
+      },
+      {
+        "level": 4,
+        "title": "Glow",
+        "is": "Bright folds, and grain everywhere around them.",
+        "use": "The light is the picture."
+      },
+      {
+        "level": 5,
+        "title": "Blaze",
+        "is": "Almost solid light, with grain left at the edges.",
+        "use": "One big moment, such as a launch or a poster."
+      }
+    ]
+  },
   "ways": [
     {
       "slug": "sunlight",

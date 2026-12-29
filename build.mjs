@@ -32,6 +32,11 @@ const way = (slug, theme, ratio, focus) => {
   const item = board.ways.find((each) => each.slug === slug)
   return tile(ratio, `/ways/${slug}-${theme}.jpg`, item.title, item.note, `${item.title}, by ${theme}: ${item.note}`, item.see, focus, theme === 'day')
 }
+const grain = (slug, theme, ratio) => {
+  const item = board.astral.pieces.find((each) => each.slug === slug)
+  return tile(ratio, `/astral/${slug}-${theme}.webp`, item.title, 'light in grains', `${item.title}, by ${theme}. ${item.why}`, `${board.astral.see}?piece=${slug}&amp;mode=${theme}`, '', theme === 'day')
+}
+const levels = (theme) => board.astral.levels.map(({ level, title, is }) => tile(1.5, `/astral/level-${level}-${theme}.webp`, title, '', `${title}. ${is}`, `${board.astral.see}?piece=kite&amp;level=${level}&amp;mode=${theme}`, '', theme === 'day'))
 const say = (id, ratio) => `<h2 class="p say" style="--a:${ratio}">${idea[id].title}</h2>`
 const wall = (rows) => `<div class="wall">\n${rows.map((row) => `<div class="row">${row.join('')}</div>`).join('\n')}\n</div>`
 
@@ -47,6 +52,7 @@ const day = wall([
   [way('sunlight', 'day', 1.6), '<h2 class="p say" style="--a:0.72">Light without glass</h2>', way('cloud', 'day', 1.5)],
   [way('line', 'day', 2.7, '50% 72%')],
   [own('ribbon', 'light', 3)],
+  [grain('kite', 'day', 2.4), '<h2 class="p say" style="--a:0.6">Light in grains</h2>'],
   [own('veil', 'light', 2), screen('si', 'light', 1.6)],
 ])
 const night = wall([
@@ -56,6 +62,9 @@ const night = wall([
   [ref('ice-and-atmosphere', 1), ref('ferns', 0.775), own('veil', 'dark', 2), ref('spumellaria', 0.705)],
   [way('sunlight', 'night', 1.6), way('cloud', 'night', 1.5)],
   [way('line', 'night', 2.7, '50% 72%')],
+  [grain('trail', 'night', 3)],
+  levels('night'),
+  [grain('swoop', 'night', 3)],
   [own('river', 'dark', 3)],
 ])
 const family = (theme) =>
@@ -132,6 +141,8 @@ const fill = (text) =>
   text
     .replace('{{ideas}}', () => board.ideas.map(({ title, note, screen }) => `### ${title}\n\n${note} ${screen}`).join('\n\n'))
     .replace('{{ways}}', () => board.ways.map(({ slug, title, is, use, see }) => `| **${title}** | ${is} [Day](${site}/ways/${slug}-day.jpg), [night](${site}/ways/${slug}-night.jpg), [live](${see.startsWith('/') ? site + see : see}) | ${use} |`).join('\n'))
+    .replace('{{levels}}', () => board.astral.levels.map(({ level, title, is, use }) => `| **${level} ${title}** | ${is} [Day](${site}/astral/level-${level}-day.webp), [night](${site}/astral/level-${level}-night.webp) | ${use} |`).join('\n'))
+    .replace('{{grains}}', () => board.astral.pieces.map(({ slug, title, why }) => `- **${title}.** ${why} [Day](${site}/astral/${slug}-day.webp), [night](${site}/astral/${slug}-night.webp)`).join('\n'))
     .replace('{{products}}', () => board.products.map(({ slug, title, is, object, url }) => `| [${title}](${url}) | ${is[0].toUpperCase() + is.slice(1)} | ${object[0].toUpperCase() + object.slice(1)}. [Day](${site}/icons/${slug}-day.jpg), [night](${site}/icons/${slug}-night.jpg) |`).join('\n'))
     .replace('{{references}}', () => board.ideas.map(({ id, title }) => `**${title}**\n\n${board.pictures.filter((item) => item.idea === id).map((item) => `- [${item.title}](${site}/pictures/${item.slug}.jpg), ${item.maker}. ${item.why}`).join('\n')}`).join('\n\n'))
     .replace('{{also}}', () => board.also.map((item) => `- [${item.title}](${item.url}), ${item.maker}. ${item.why}`).join('\n'))
@@ -150,6 +161,7 @@ await save('board.json', JSON.stringify({
   ours: {
     use: 'Free to use in WLKR.SI work.',
     light: board.light.map((item) => ({ ...item, images: themes('light', item.slug, ['light', 'dark'], 'png') })),
+    astral: { ...board.astral, see: site + board.astral.see, pieces: board.astral.pieces.map((item) => ({ ...item, images: themes('astral', item.slug, ['day', 'night'], 'webp') })), levels: board.astral.levels.map((item) => ({ ...item, images: themes('astral', 'level-' + item.level, ['day', 'night'], 'webp') })) },
     ways: board.ways.map((item) => ({ ...item, images: themes('ways', item.slug, ['day', 'night'], 'jpg') })),
     products: board.products.map((item) => ({ ...item, images: themes('icons', item.slug, ['day', 'night'], 'jpg') })),
     name: themes('glass', 'name', ['day', 'night'], 'jpg'),
@@ -167,7 +179,7 @@ const files = new Set((await readdir(new URL('public/', import.meta.url), { recu
 const wrong = []
 for (const page of ['index.html', 'credits.html', 'guide.md', 'llms.txt', 'board.json']) {
   const text = await read('public/' + page)
-  const local = page.endsWith('.html') ? [...text.matchAll(/(?:src|href)="(\/[^"#]*)|url\("(\/[^"]+)"\)/g)].map((match) => match[1] ?? match[2]) : [...text.matchAll(/https:\/\/board\.wlkr\.si(\/[^\s)"]*)/g)].map((match) => match[1])
+  const local = page.endsWith('.html') ? [...text.matchAll(/(?:src|href)="(\/[^"#?]*)|url\("(\/[^"]+)"\)/g)].map((match) => match[1] ?? match[2]) : [...text.matchAll(/https:\/\/board\.wlkr\.si(\/[^\s)"]*)/g)].map((match) => match[1])
   for (const path of local) if (path !== '/' && !files.has(path) && !files.has(path + '.html')) wrong.push(`${page} points to ${path}, which is missing`)
   if (page.endsWith('.html')) for (const [, url] of text.matchAll(/(?:src="|url\(")(https?:[^"]+)/g)) wrong.push(`${page} loads ${url} from another site`)
   if (/\{\{/.test(text)) wrong.push(page + ' has an empty slot')
