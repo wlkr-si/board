@@ -151,7 +151,7 @@ export const pieces = {
   trail: { ...base, seed: 23, lamp: [-0.701,0.144,0.466,1.1,0.897,0.323,0.292,1.1,0,0,1,0] },
   swoop: { ...base, seed: 31, lamp: [-0.402,0.315,0.33,1.1,0.429,0.262,0.417,1.1,0,0,1,0] },
   kite: { ...base, seed: 43, lamp: [-0.852,-0.129,0.38,1.1,0.862,-0.028,0.421,1.1,0,0,1,0] },
-  facet: { ...base, seed: 5, waves: 2, freq: 1.1, spread: 0.35, dir: 0.72, amp: 0.42, fall: 1.6, warp: 0.12, power: 1, split: 0.2, apart: true, source: [0.8, 0.45, 0.75, 0.75], lamp: [1, 0.05, 0.44, 0.9, 0.7, 0.4, 0.44, 1, 0.38, 0.78, 0.42, 0.7], flank: [0.15, 0.2], hush: 0, stray: 0.38, reach: 0.08, sky: 0.0025, bleed: 0.25, flux: 0.035 },
+  facet: { ...base, seed: 5, waves: 2, freq: 1.1, spread: 0.35, dir: 0.72, amp: 0.42, fall: 1.6, warp: 0.12, power: 1, split: 0.2, apart: true, source: [0.8, 0.45, 0.75, 0.75], lamp: [1, 0.05, 0.44, 0.9, 0.7, 0.4, 0.44, 1, 0.38, 0.78, 0.42, 0.7], flank: [0.15, 0.2], hush: 0, stray: 0.38, reach: 0.08, sky: 0.0025, bleed: 0.25, flux: 0.007 },
   even: { ...base, seed: 11, waves: 0, even: true, reach: 4, bloom: 0, lamp: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0] },
 }
 const filling = { ...base, seed: 7, waves: 0, power: 0.012, split: 1.6, hush: 0.15, bloom: 0.14, stray: 0.14, reach: 0.022, sky: 0.004, focus: 0.35, bleed: 0.12, lamp: [-0.62, -0.5, 0.42, 1.2, 0.6, 0.62, 0.34, 1, 0, 0, 1, 0] }

@@ -114,14 +114,17 @@ For a live one, save [astral.js]({{site}}/kit/astral.js) with your site and writ
 
 An app window can stand on the grain itself instead of flat black or white. Here it has no shape and no bright spot: every grain lands anywhere with equal chance, so the window still reads as black and feels like a material up close. [Shatter](https://github.com/wlkr-si/shatter) is the worked example. [Its Library]({{site}}/screens/shatter-dark.webp).
 
-1. Save [even-night.png]({{site}}/astral/even-night.png) and [even-day.png]({{site}}/astral/even-day.png) with your app. Shane calls this strength Whisper. Start there and stay there unless Shane asks for more.
-2. Repeat the picture across the whole window at 512 × 512 points, from the top left, so each grain is one pixel on a Retina screen. Never stretch or blur it. On a site, that is `background: url(even-night.png) 0 0 / 512px`.
-3. Keep it still, and keep menus, fields, cards and pictures solid so they sit on it.
-4. Draw it plain when the person asks for more contrast.
+1. Save [even-night.png]({{site}}/astral/even-night.png) and [even-day.png]({{site}}/astral/even-day.png) with your app. They are drawn at full strength, which is far too strong on its own.
+2. Repeat the picture across the whole window at 512 × 512 points, from the top left, so each grain is one pixel on a Retina screen. Never stretch or blur it.
+3. Fade it to 43%. Shane chose that by eye in the open app, and called this kind of grain Whisper. On a site, give it a layer of its own behind the page: `background: url(even-night.png) 0 0 / 512px; opacity: 0.43`.
+4. Keep it still, and keep menus, fields, cards and pictures solid so they sit on it.
+5. Draw it plain when the person asks for more contrast.
 
-One faint highlight can join it where there is room, such as an empty page, a card or the main menu. Draw it with `node scripts/astral.mjs --piece facet --level 2.8 --clear` and pin it to a corner. Leave it out of lists and small menus.
+One faint highlight can join it where there is room, such as an empty page, a card or the main menu. Use [Shatter's two sizes](https://github.com/wlkr-si/shatter/tree/main/app/assets/astral), `page` and `card`, or draw your own with `node scripts/astral.mjs --piece facet --level 3.8 --clear`, at level 4.4 by day. Pin it to the lower right corner and fade it to 45%. Leave it out of lists and small menus.
 
 Text may stand on the even grain and the faint highlight, as long as it keeps 4.5 to 1. Check the lightest grey over the brightest part.
+
+Judge both in the open app. A screenshot shrinks to fit a chat or a page, which blends the grains and makes them look two to four times calmer than they are. When a strength needs Shane's eye, put a slider in the app and let Shane set it there.
 
 #### Everywhere else
 
