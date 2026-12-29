@@ -110,6 +110,21 @@ Three pieces are ready to use, in light and dark, at 3000 × 1000:
 
 For a live one, save [astral.js]({{site}}/kit/astral.js) with your site and write `<wlkr-astral piece="kite" level="3"></wlkr-astral>`. Put an SVG inside it and the light fills that shape instead. Any level from 1 to 5 works, such as 2.5, and changing it adds or removes grains. It takes day or night from the page colour. To draw a still at any size, run `node scripts/astral.mjs` in [the repository](https://github.com/wlkr-si/board).
 
+#### Behind an app
+
+An app window can stand on the grain itself instead of flat black or white. Here it has no shape and no bright spot: every grain lands anywhere with equal chance, so the window still reads as black and feels like a material up close. [Shatter](https://github.com/wlkr-si/shatter) is the worked example. [Its Library]({{site}}/screens/shatter-dark.webp).
+
+1. Save [even-night.png]({{site}}/astral/even-night.png) and [even-day.png]({{site}}/astral/even-day.png) with your app. Shane calls this strength Whisper. Start there and stay there unless Shane asks for more.
+2. Repeat the picture across the whole window at 512 × 512 points, from the top left, so each grain is one pixel on a Retina screen. Never stretch or blur it. On a site, that is `background: url(even-night.png) 0 0 / 512px`.
+3. Keep it still, and keep menus, fields, cards and pictures solid so they sit on it.
+4. Draw it plain when the person asks for more contrast.
+
+One faint highlight can join it where there is room, such as an empty page, a card or the main menu. Draw it with `node scripts/astral.mjs --piece facet --level 2.8 --clear` and pin it to a corner. Leave it out of lists and small menus.
+
+Text may stand on the even grain and the faint highlight, as long as it keeps 4.5 to 1. Check the lightest grey over the brightest part.
+
+#### Everywhere else
+
 It counts as the page's one light, so keep everything around it bare and put no text on it. Leave out planets, rings and drawn stars. The sky is the feeling, and the light is the subject.
 
 Motion follows the light. It answers the pointer or the scroll, then rests and stops drawing. With reduced motion, show the finished still.

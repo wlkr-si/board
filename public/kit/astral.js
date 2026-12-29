@@ -2,7 +2,7 @@ const land = `#version 300 es
 precision highp float;
 precision highp int;
 uniform vec4 wave[12], source, lamp[3];
-uniform int waves, seed, glint, shaped;
+uniform int waves, seed, glint, shaped, apart, even;
 uniform vec2 frame, light, flank, span;
 uniform float plenty, hush, warp, turn, power, split, stray, reach, sky, focus, grain, ratio, flux, bleed;
 uniform sampler2D form;
@@ -30,7 +30,7 @@ float lamps(vec2 p, float w) {
 }
 
 void main() {
-  int id = glint > 0 ? gl_VertexID * 7919 + 13 : gl_VertexID / 3, band = gl_VertexID % 3;
+  int id = glint > 0 ? gl_VertexID * 7919 + 13 : apart > 0 ? gl_VertexID : gl_VertexID / 3, band = gl_VertexID % 3;
   vec3 a = pick(id, 1), b = pick(id, 2), c = pick(id, 3), e = pick(id, 4), g = pick(id, 5);
   float w = glint > 0 ? .5 : (float(band) + pick(id, 6 + band).x) / 3., k = power * (1. + split * (1. - 2. * w));
   vec2 at, slope = vec2(0);
@@ -75,6 +75,16 @@ void main() {
   }
   vec2 rim = (frame - abs(p)) / min(frame.x, frame.y);
   if (glint == 0 && e.x > smoothstep(0., max(bleed, 1e-3), min(rim.x, rim.y))) gone = true;
+  if (even > 0) {
+    float way = c.x * 6.2831853;
+    p = (a.xy * 2. - 1.) * frame + vec2(cos(way), sin(way)) * (w - .5) * reach * (.35 + c.y);
+    p = mod(p + frame, 2. * frame) - frame;
+    color = hue(w, .1) * mix(vec3(.6, .87, 1.45), vec3(1.25, .98, .84), step(.75, b.z));
+    color = max(vec3(0), mix(vec3(dot(color, vec3(.3, .5, .2))), color, 1.35));
+    size = max(1., grain);
+    tint = color * exp(bell(g.xy).x * .8 - .32) * (b.y > .996 ? 7. : 1.) * flux / (size * size);
+    gone = false;
+  }
   gl_Position = gone ? vec4(9, 9, 0, 1) : vec4(p / frame * vec2(1, -1), 0, 1);
   gl_PointSize = size;
 }`
@@ -135,11 +145,14 @@ void main() {
 
 export const levels = { trace: 1, dust: 2, haze: 3, glow: 4, blaze: 5 }
 const grains = [0.016, 0.06, 0.2, 0.75, 2.4]
+const strengths = [0.0045, 0.012, 0.028, 0.05, 0.09]
 const base = { waves: 7, freq: 1.25, spread: 2.2, dir: 1.4, amp: 0.2, fall: 1.4, warp: 0.25, power: 1.9, split: 0.075, source: [0, 0, 0.95, 0.36], flank: [0.75, 1.25], hush: 0.05, stray: 0.3, reach: 0.05, sky: 0.02, focus: 0.05, bleed: 0.42, flux: 2.4, bloom: 0.22 }
 export const pieces = {
   trail: { ...base, seed: 23, lamp: [-0.701,0.144,0.466,1.1,0.897,0.323,0.292,1.1,0,0,1,0] },
   swoop: { ...base, seed: 31, lamp: [-0.402,0.315,0.33,1.1,0.429,0.262,0.417,1.1,0,0,1,0] },
   kite: { ...base, seed: 43, lamp: [-0.852,-0.129,0.38,1.1,0.862,-0.028,0.421,1.1,0,0,1,0] },
+  facet: { ...base, seed: 5, waves: 2, freq: 1.1, spread: 0.35, dir: 0.72, amp: 0.42, fall: 1.6, warp: 0.12, power: 1, split: 0.2, apart: true, source: [0.8, 0.45, 0.75, 0.75], lamp: [1, 0.05, 0.44, 0.9, 0.7, 0.4, 0.44, 1, 0.38, 0.78, 0.42, 0.7], flank: [0.15, 0.2], hush: 0, stray: 0.38, reach: 0.08, sky: 0.0025, bleed: 0.25, flux: 0.035 },
+  even: { ...base, seed: 11, waves: 0, even: true, reach: 4, bloom: 0, lamp: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0] },
 }
 const filling = { ...base, seed: 7, waves: 0, power: 0.012, split: 1.6, hush: 0.15, bloom: 0.14, stray: 0.14, reach: 0.022, sky: 0.004, focus: 0.35, bleed: 0.12, lamp: [-0.62, -0.5, 0.42, 1.2, 0.6, 0.62, 0.34, 1, 0, 0, 1, 0] }
 
@@ -153,7 +166,7 @@ const surface = (o) => {
   return all
 }
 export const readLevel = (value) => Math.min(5, Math.max(1, levels[value] ?? (Number(value) || 3)))
-const perPixel = (level) => { const i = Math.min(3, Math.floor(level) - 1), t = level - 1 - i; return grains[i] ** (1 - t) * grains[i + 1] ** t }
+const between = (steps, level) => { const i = Math.min(3, Math.floor(level) - 1), t = level - 1 - i; return steps[i] ** (1 - t) * steps[i + 1] ** t }
 
 const puff = (paths, box) => {
   const size = 640, k = size / Math.max(box.width, box.height), w = Math.round(box.width * k), h = Math.round(box.height * k), canvas = new OffscreenCanvas(w, h), c = canvas.getContext('2d', { willReadFrequently: true })
@@ -203,7 +216,7 @@ export const createAstral = (canvas) => {
   picture(1, form, gl.LINEAR, gl.RGBA16F, 1, 1, gl.FLOAT, null)
   const f = (name, ...v) => gl['uniform' + v.length + 'f'](lander.at(name), ...v), i = (name, v) => gl.uniform1i(lander.at(name), v)
   return {
-    lay({ piece = pieces.trail, shape, width, height, density = 2, margin = 0.16 }) {
+    lay({ piece = pieces.trail, shape, width, height, level = 3, density = 2, margin = 0.16 }) {
       ratio = Math.min(density, Math.sqrt(8e6 / (width * height)))
       w = canvas.width = Math.max(1, Math.round(width * ratio)); h = canvas.height = Math.max(1, Math.round(height * ratio))
       o = shape ? { ...filling, ...shape.tune } : piece
@@ -213,14 +226,14 @@ export const createAstral = (canvas) => {
       if (lens) picture(1, form, gl.LINEAR, gl.RGBA16F, lens.width, lens.height, gl.FLOAT, lens.data)
       gl.bindFramebuffer(gl.FRAMEBUFFER, target); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, plate, 0)
       const grain = Math.max(0.55, 0.9 / ratio)
-      const zoom = shape ? 1 : Math.max(1, 1.9 / across)
-      area = (height / zoom) ** 2 * (0.55 / grain) ** 2 * (shape ? 8 * span[0] * span[1] : 3)
+      const zoom = shape || o.even ? 1 : Math.max(1, 1.9 / across)
+      area = (height / zoom) ** 2 * (0.55 / grain) ** 2 * (shape ? 8 * span[0] * span[1] : o.even ? 0.62 * across : 3)
       gl.useProgram(lander.program)
       gl.uniform4fv(lander.at('wave'), surface(o)); gl.uniform4fv(lander.at('lamp'), o.lamp.map((v, n) => shape && n % 4 < 3 ? v * (n % 4 === 2 ? unit : span[n % 4]) : v))
-      i('form', 1); i('waves', o.waves); i('seed', o.seed); i('shaped', shape ? 1 : 0)
+      i('form', 1); i('waves', o.waves); i('seed', o.seed); i('shaped', shape ? 1 : 0); i('apart', o.apart ? 1 : 0); i('even', o.even ? 1 : 0)
       f('source', ...o.source); f('frame', across * zoom, zoom); f('flank', ...o.flank); f('span', ...span); f('turn', o.seed)
       for (const name of ['hush', 'warp', 'split', 'stray', 'sky', 'focus', 'bleed']) f(name, o[name])
-      f('power', o.power * (shape ? unit : 1)); f('reach', o.reach * (shape ? unit : 1)); f('grain', grain * ratio); f('ratio', ratio); f('flux', o.flux * (grain * ratio) ** 2); f('plenty', this.wanted(3))
+      f('power', o.power * (shape ? unit : 1)); f('reach', o.even ? o.reach * 2 / height : o.reach * (shape ? unit : 1)); f('grain', grain * ratio); f('ratio', ratio); f('flux', (o.even ? between(strengths, level) : o.flux) * (grain * ratio) ** 2); f('plenty', this.wanted(3))
       this.aim(0, 0)
     },
     aim(x, y) {
@@ -229,12 +242,12 @@ export const createAstral = (canvas) => {
       landed = glinted = 0
     },
     get landed() { return landed },
-    wanted(level) { return Math.round(area * perPixel(level)) },
+    wanted(level) { return Math.round(area * (o.even ? 1 : between(grains, level))) },
     expose(until, level) {
       gl.useProgram(lander.program); gl.bindFramebuffer(gl.FRAMEBUFFER, target); gl.viewport(0, 0, w, h); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE)
       i('glint', 0)
       while (landed < until) { const n = Math.min(until - landed, 1e6); gl.drawArrays(gl.POINTS, landed * 3, n * 3); landed += n }
-      const sparks = Math.round((o.glints ?? 5000) * [0.02, 0.1, 0.4, 0.8, 1][Math.round(level) - 1] * Math.min(1, landed / Math.max(1, this.wanted(level))))
+      const sparks = o.even ? 0 : Math.round((o.glints ?? 5000) * [0.02, 0.1, 0.4, 0.8, 1][Math.round(level) - 1] * Math.min(1, landed / Math.max(1, this.wanted(level))))
       if (sparks > glinted) { i('glint', 1); gl.drawArrays(gl.POINTS, glinted, sparks - glinted); glinted = sparks }
       gl.disable(gl.BLEND)
     },
@@ -282,7 +295,7 @@ class WlkrAstral extends HTMLElement {
     signal.addEventListener('abort', () => { for (const each of [sight, resize, theme]) each.disconnect() })
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint, { signal })
     if (this.getAttribute('follow') !== 'false') {
-      addEventListener('pointermove', (event) => { if (event.pointerType === 'mouse' && this.seen && !this.still.matches) this.lead((event.clientX / innerWidth - 0.5) * 0.7, (event.clientY / innerHeight - 0.5) * 0.4) }, { passive: true, signal })
+      addEventListener('pointermove', (event) => { if (event.pointerType === 'mouse' && this.seen && !this.still.matches && !pieces[this.getAttribute('piece')]?.even) this.lead((event.clientX / innerWidth - 0.5) * 0.7, (event.clientY / innerHeight - 0.5) * 0.4) }, { passive: true, signal })
       document.documentElement.addEventListener('pointerleave', () => this.lead(0, 0), { signal })
     }
     this.canvas.addEventListener('webglcontextlost', (event) => { event.preventDefault(); this.astral = null; this.dataset.astral = 'flat' }, { signal })
@@ -292,7 +305,7 @@ class WlkrAstral extends HTMLElement {
   disconnectedCallback() { this.quit.abort(); cancelAnimationFrame(this.frame); clearTimeout(this.wait); this.astral?.end(); this.astral = null }
   attributeChangedCallback(name) {
     if (!this.astral) return
-    if (name === 'piece') return this.lay()
+    if (name === 'piece' || pieces[this.getAttribute('piece')]?.even) return this.lay()
     this.from = this.astral.landed; this.began = 0; this.span = 620
     this.wake()
   }
@@ -301,7 +314,7 @@ class WlkrAstral extends HTMLElement {
   lay() {
     const { clientWidth: width, clientHeight: height } = this
     if (!width || !height) return
-    this.astral.lay({ piece: pieces[this.getAttribute('piece')], shape: this.shape, width, height, density: devicePixelRatio || 1 })
+    this.astral.lay({ piece: pieces[this.getAttribute('piece')], shape: this.shape, width, height, level: this.level, density: devicePixelRatio || 1 })
     this.astral.aim(...this.now)
     this.from = 0; this.began = 0; this.span = 1700; this.dirty = true
     this.wake()

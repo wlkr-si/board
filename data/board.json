@@ -58,6 +58,7 @@
   "astral": {
     "is": "Light drawn in grains. Each grain is one ray that bent, split into colour and landed.",
     "see": "/kit/astral.html",
+    "even": "One even grain for the whole window of an app. Repeat it at 512 by 512 points. The guide says how.",
     "pieces": [
       {
         "slug": "trail",
