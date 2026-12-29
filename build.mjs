@@ -161,7 +161,7 @@ await save('board.json', JSON.stringify({
   ours: {
     use: 'Free to use in WLKR.SI work.',
     light: board.light.map((item) => ({ ...item, images: themes('light', item.slug, ['light', 'dark'], 'png') })),
-    astral: { ...board.astral, see: site + board.astral.see, pieces: board.astral.pieces.map((item) => ({ ...item, images: themes('astral', item.slug, ['day', 'night'], 'webp') })), levels: board.astral.levels.map((item) => ({ ...item, images: themes('astral', 'level-' + item.level, ['day', 'night'], 'webp') })) },
+    astral: { ...board.astral, see: site + board.astral.see, even: { is: board.astral.even, images: themes('astral', 'even', ['day', 'night'], 'png') }, pieces: board.astral.pieces.map((item) => ({ ...item, images: themes('astral', item.slug, ['day', 'night'], 'webp') })), levels: board.astral.levels.map((item) => ({ ...item, images: themes('astral', 'level-' + item.level, ['day', 'night'], 'webp') })) },
     ways: board.ways.map((item) => ({ ...item, images: themes('ways', item.slug, ['day', 'night'], 'jpg') })),
     products: board.products.map((item) => ({ ...item, images: themes('icons', item.slug, ['day', 'night'], 'jpg') })),
     name: themes('glass', 'name', ['day', 'night'], 'jpg'),

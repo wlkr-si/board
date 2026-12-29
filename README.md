@@ -11,7 +11,7 @@ Point an agent at it with: `Start at https://wlkr.si/brand before you design any
 - `build.mjs`: writes the page, guide, credits and public `board.json` into `public/`. It stops if a file is missing, a picture has no credit, or the page loads anything from another site. The order of the wall is here too.
 - `src/index.mjs`: the Worker. It sends the guide instead of the page when a visitor asks for Markdown.
 - `public/kit/`: the tools for glass, sunlight, one line, light on its own and Astral. `cut-glass.js` is a copy of [wlkr/ui's](https://ui.wlkr.si/cut-glass.js): replace it from there and never edit it. The pictures in `public/glass/` are drawn with `pnpm glass` in wlkr/ui. Cloud lives in [Kumo](https://github.com/wlkr-si/kumo/tree/main/site).
-- `public/kit/astral.js`: Astral, light in grains, as an element any page can use. `public/astral/` holds its pictures. After changing it, draw them again with `node scripts/astral.mjs <path to playwright-core> <path to Chromium> --board`. The same script draws one still of any piece or SVG with `--out`.
+- `public/kit/astral.js`: Astral, light in grains, as an element any page can use. `public/astral/` holds its pictures. After changing it, draw them again with `node scripts/astral.mjs <path to playwright-core> <path to Chromium> --board`. The same script draws one still of any piece or SVG with `--out`. It needs ImageMagick for the even grain. `even-day.png` and `even-night.png` repeat behind an app window.
 - `public/ways/`: a picture of each way to let the light in without glass, by day and night. Take them again from the kit after changing it.
 
 ## Add to it
