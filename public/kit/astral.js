@@ -82,7 +82,7 @@ void main() {
     color = hue(w, .1) * mix(vec3(.6, .87, 1.45), vec3(1.25, .98, .84), step(.75, b.z));
     color = max(vec3(0), mix(vec3(dot(color, vec3(.3, .5, .2))), color, 1.35));
     size = max(1., grain);
-    tint = color * exp(bell(g.xy).x * .8 - .32) * (b.y > .996 ? 7. : 1.) * flux / (size * size);
+    tint = color * exp(bell(g.xy).x * .8 - .32) * (b.y > .996 ? 3. : 1.) * flux / (size * size);
     gone = false;
   }
   gl_Position = gone ? vec4(9, 9, 0, 1) : vec4(p / frame * vec2(1, -1), 0, 1);
@@ -145,13 +145,13 @@ void main() {
 
 export const levels = { trace: 1, dust: 2, haze: 3, glow: 4, blaze: 5 }
 const grains = [0.016, 0.06, 0.2, 0.75, 2.4]
-const strengths = [0.0045, 0.012, 0.028, 0.05, 0.09]
+const strengths = [0.0003, 0.0012, 0.0045, 0.012, 0.028]
 const base = { waves: 7, freq: 1.25, spread: 2.2, dir: 1.4, amp: 0.2, fall: 1.4, warp: 0.25, power: 1.9, split: 0.075, source: [0, 0, 0.95, 0.36], flank: [0.75, 1.25], hush: 0.05, stray: 0.3, reach: 0.05, sky: 0.02, focus: 0.05, bleed: 0.42, flux: 2.4, bloom: 0.22 }
 export const pieces = {
   trail: { ...base, seed: 23, lamp: [-0.701,0.144,0.466,1.1,0.897,0.323,0.292,1.1,0,0,1,0] },
   swoop: { ...base, seed: 31, lamp: [-0.402,0.315,0.33,1.1,0.429,0.262,0.417,1.1,0,0,1,0] },
   kite: { ...base, seed: 43, lamp: [-0.852,-0.129,0.38,1.1,0.862,-0.028,0.421,1.1,0,0,1,0] },
-  facet: { ...base, seed: 5, waves: 2, freq: 1.1, spread: 0.35, dir: 0.72, amp: 0.42, fall: 1.6, warp: 0.12, power: 1, split: 0.2, apart: true, source: [0.8, 0.45, 0.75, 0.75], lamp: [1, 0.05, 0.44, 0.9, 0.7, 0.4, 0.44, 1, 0.38, 0.78, 0.42, 0.7], flank: [0.15, 0.2], hush: 0, stray: 0.38, reach: 0.08, sky: 0.0025, bleed: 0.25, flux: 0.035 },
+  facet: { ...base, seed: 5, waves: 2, freq: 1.1, spread: 0.35, dir: 0.72, amp: 0.42, fall: 1.6, warp: 0.12, power: 1, split: 0.2, apart: true, source: [0.8, 0.45, 0.75, 0.75], lamp: [1, 0.05, 0.44, 0.9, 0.7, 0.4, 0.44, 1, 0.38, 0.78, 0.42, 0.7], flank: [0.15, 0.2], hush: 0, stray: 0.38, reach: 0.08, sky: 0.0025, bleed: 0.25, flux: 0.003 },
   even: { ...base, seed: 11, waves: 0, even: true, reach: 4, bloom: 0, lamp: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0] },
 }
 const filling = { ...base, seed: 7, waves: 0, power: 0.012, split: 1.6, hush: 0.15, bloom: 0.14, stray: 0.14, reach: 0.022, sky: 0.004, focus: 0.35, bleed: 0.12, lamp: [-0.62, -0.5, 0.42, 1.2, 0.6, 0.62, 0.34, 1, 0, 0, 1, 0] }
