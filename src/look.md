@@ -1,5 +1,7 @@
 # The studio look
 
+One page of [Prism](https://wlkr.si/prism.md), the WLKR.SI design system.
+
 **Take away until the light gets in.**
 
 The interface is bare, white and quiet. The wonder comes from light doing something real around it: passing through, bending, landing. It should feel made by one person with care.

@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const source = process.argv[2] ?? 'https://wlkr.si'
-const slots = { web: 'https://wlkr.si/prism/web', webguide: 'https://ui.wlkr.si/llms.txt', desktop: 'https://github.com/wlkr-si/wlkr-blood-ui' }
+const slots = { web: 'https://wlkr.si/prism/web', webguide: 'https://wlkr.si/prism/web.md', desktop: 'https://github.com/wlkr-si/wlkr-blood-ui' }
 const pages = [
   { name: 'look.md', address: '/prism/look.md', files: ['look.md'] },
   { name: 'light.md', address: '/prism/look/light.md', files: ['look/light.md', 'light.md'] },

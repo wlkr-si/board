@@ -1,5 +1,7 @@
 # Light
 
+One page of [Prism](https://wlkr.si/prism.md), the WLKR.SI design system.
+
 How to make each kind of light, and when. First decide [whether light belongs at all](https://wlkr.si/prism/look.md#does-light-belong). Use one kind, once per page or picture, and keep everything around it bare.
 
 | You have | Use |
@@ -113,7 +115,18 @@ For a live one, save [astral.js](https://board.wlkr.si/kit/astral.js) with your 
 <wlkr-astral piece="kite" level="3"></wlkr-astral>
 ```
 
-Put an SVG inside it and the light fills that shape instead. Any level from 1 to 5 works, such as 2.5, and changing it adds or removes grains. It takes day or night from the page colour. To draw a still at any size, run `node scripts/astral.mjs` in [the board repository](https://github.com/wlkr-si/board).
+Put an SVG inside it and the light fills that shape instead. Any level from 1 to 5 works, such as 2.5, and changing it adds or removes grains. It takes day or night from the page colour. To draw a still at any size, use the script in [the board repository](https://github.com/wlkr-si/board). It needs Node and draws in a Chromium of its own:
+
+```sh
+git clone https://github.com/wlkr-si/board.git
+cd board
+npm install --prefix . --no-save playwright-core
+npx playwright-core install chromium
+chromium=$(node -p 'require("playwright-core").chromium.executablePath()')
+node scripts/astral.mjs playwright-core "$chromium" --piece kite --level 3 --out kite.webp
+```
+
+It draws night, 3000 × 1000. Change that with `--theme day`, `--width` and `--height`.
 
 ### Behind an app
 
@@ -128,7 +141,7 @@ An app window can stand on the grain instead of flat black or white. Here it has
 One faint highlight can join it where there is room, such as an empty page, a card or the main menu. Leave it out of lists and small menus.
 
 - Use [Shatter's two sizes](https://github.com/wlkr-si/shatter/tree/main/app/assets/astral), `page` and `card`.
-- Or draw your own with `node scripts/astral.mjs --piece facet --level 3.8 --clear`. By day, use level 4.4.
+- Or draw your own. Set up [the script](#astral), then run `node scripts/astral.mjs playwright-core "$chromium" --piece facet --level 3.8 --clear --out facet.png`. By day, use `--theme day` and level 4.4.
 - Pin it to the lower right corner and fade it to 45%.
 
 Text may stand on both, as long as it keeps 4.5 to 1. Check the lightest grey over the brightest part.
